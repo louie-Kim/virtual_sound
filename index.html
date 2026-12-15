@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기타 톤 머신</title>
+<meta name="claude:search" content="웹 오디오로 만든 기타 앰프 시뮬레이터. 지미 페이지, 스티브 바이, 지미 헨드릭스 등 유명 기타리스트 스타일 프리셋을 고르면 앰프, 페달, 캐비닛 설정이 바뀌고, 화면 지판이나 키보드로 직접 연주하거나 데모 프레이즈를 들을 수 있다. 버건디 톨렉스 앰프 헤드와 컬러 페달보드 모양의 화면이다. 톤 프리셋, 앰프 모델러, 멀티 이펙터와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0c0f;--tolex:#2a1115;--ox:#6b1f2c;--cream:#efe4cc;--ink:#f6efe6;--mut:#c9b4a6;--teal:#3fd6c4;--plate:#ece0c4;--pink:#2a1a14;--line:#3b1d22}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Noto Sans KR",sans-serif;line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{margin:0}
+.mut{color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* header */
+header.band{background:var(--ox);padding-bottom:20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{max-width:62ch;color:#f3dcd6}
+
+/* presets */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.pc{flex:0 0 clamp(200px,24vw,240px);scroll-snap-align:start;text-align:left;background:var(--tolex);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;min-height:132px}
+.pc b{font-family:Oswald,sans-serif;font-size:21px;line-height:1.1}
+.pc span{font-size:13px;color:var(--mut)}
+.pc i{font-style:normal;font-size:13px;color:var(--cream)}
+.pc[aria-pressed=true]{border-color:var(--teal);background:#3a161c;box-shadow:0 0 0 1px var(--teal) inset}
+.presets{background:var(--ox);padding-top:0}
+
+/* amp head */
+.amp{background:var(--tolex);border-radius:18px;padding:clamp(12px,2vw,22px);border:3px solid #120709;box-shadow:0 18px 40px #0008}
+.grille{position:relative;border-radius:10px;overflow:hidden;background:
+ repeating-linear-gradient(45deg,#3a2a22 0 3px,#2a1d17 3px 6px);border:2px solid #120709;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:170px}
+.badge{padding:18px;display:grid;align-content:center;gap:6px}
+.badge h2{font-size:clamp(28px,4.4vw,46px);margin:0;color:var(--cream);text-shadow:0 2px 0 #000}
+.badge p{color:#e8d8c4;font-size:15px}
+.badge .rig{font-size:14px;color:var(--teal)}
+#scope{width:100%;height:100%;min-height:150px;display:block}
+.face{margin-top:14px;background:var(--plate);color:var(--pink);border-radius:10px;padding:14px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:end;justify-content:space-between}
+.face .sel{display:grid;gap:2px;font-size:13px;font-weight:700}
+.face select,.ped select{min-height:44px;border-radius:8px;border:1px solid #0003;background:#fff;color:#222;padding:0 8px;font-size:16px}
+.knobs{display:flex;flex-wrap:wrap;gap:4px 6px}
+.kn{display:grid;justify-items:center;gap:2px;width:78px;font-size:13px;font-weight:700}
+.dial{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#e9dfcb 45%,#b9ab90 100%);box-shadow:0 3px 0 #0005,inset 0 -3px 4px #0003;position:relative;transform:rotate(var(--r,0deg))}
+.dial::after{content:"";position:absolute;left:50%;top:4px;width:4px;height:16px;margin-left:-2px;background:#1a0c0f;border-radius:2px}
+.kn input{width:74px;height:28px;accent-color:var(--ox)}
+.kn output{font-variant-numeric:tabular-nums;font-weight:500;opacity:.8}
+.pwr{display:flex;align-items:center;gap:8px}
+.led{width:12px;height:12px;border-radius:50%;background:#511;box-shadow:inset 0 1px 2px #000}
+.led.on{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+
+/* play */
+.play{background:#22100f}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--cream);background:transparent;color:var(--ink);font-weight:700}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#06231f}
+.btn[aria-pressed=true]{background:var(--cream);color:#2a1115}
+.board{overflow-x:auto;padding-bottom:6px}
+.neck{min-width:760px;background:linear-gradient(#3b2416,#2c1a10);border-radius:8px;padding:6px 0;position:relative}
+.str{display:grid;grid-template-columns:52px repeat(15,minmax(0,1fr));position:relative}
+.str::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--h,1px);background:linear-gradient(#f4f0e6,#a59c8c);pointer-events:none}
+.c{height:36px;border:0;border-right:3px solid #b9b2a2;background:transparent;position:relative;padding:0;color:#1a0c0f;font-size:13px;font-weight:700;touch-action:none}
+.c:first-child{border-right:6px solid #efe8d6;background:#1c120c}
+.c i{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;z-index:1}
+.c.sc i{background:#e9dfcbcc}
+.c.rt i{background:var(--teal)}
+.c.hit i{background:#fff;box-shadow:0 0 14px #fff}
+.c i:empty{width:0;height:0}
+.c.sc i:empty,.c.rt i:empty,.c.hit i:empty{width:14px;height:14px}
+.nums{display:grid;grid-template-columns:52px repeat(15,minmax(0,1fr));min-width:760px;font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+.nums span.m{color:var(--cream);font-weight:700}
+.hint{margin-top:10px}
+
+/* pedals */
+.pedals{background:#140a0c}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ped{border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;color:#fff;box-shadow:0 10px 0 #0006, inset 0 2px 0 #fff3}
+.ped h3{font-size:20px}
+.ped .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ped .kn{color:#fff}
+.ped .dial{width:40px;height:40px;background:radial-gradient(circle at 35% 30%,#555 0,#222 70%)}
+.ped .dial::after{background:#fff;height:13px}
+.ped .kn input{accent-color:#fff}
+.fs{width:56px;height:56px;border-radius:50%;border:4px solid #ddd;background:radial-gradient(circle at 40% 35%,#fafafa,#888);box-shadow:0 4px 0 #0007}
+.fs:active{transform:translateY(2px)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:22px;height:22px}
+
+/* file */
+.file{background:var(--ox)}
+.drop{border:2px dashed #f3dcd6;border-radius:14px;padding:22px;display:grid;gap:10px;justify-items:start}
+.drop.over{background:#7d2b38}
+.drop input{font-size:16px;max-width:100%}
+footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var(--bg)}
+@media(max-width:640px){.grille{grid-template-columns:1fr}.kn{width:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>기타 톤 머신</h1>
+  <p>기타리스트를 고르면 그 사람의 대표 장비 조합(기타 픽업, 페달, 앰프, 캐비닛, 공간계)을 흉내 낸 톤으로 바뀝니다. 지판을 누르거나 키보드로 연주해 보세요.</p>
+ </div>
+</header>
+
+<section class="band presets" aria-label="기타리스트 프리셋">
+ <div class="wrap"><div class="rail" id="rail"></div>
+ <p class="small">각 프리셋은 알려진 장비 특성을 신호처리로 근사한 것으로, 실제 녹음이나 본인 사운드 샘플이 아닙니다.</p></div>
+</section>
+
+<section class="band" style="padding-top:clamp(18px,3vw,32px)">
+ <div class="wrap amp">
+  <div class="grille">
+   <div class="badge">
+    <h2 id="bName">Jimmy Page</h2>
+    <p id="bDesc"></p>
+    <p class="rig" id="bRig"></p>
+   </div>
+   <canvas id="scope" aria-label="출력 파형"></canvas>
+  </div>
+  <div class="face">
+   <div class="knobs" id="ampKnobs"></div>
+   <label class="sel">앰프 채널
+    <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="modern">모던 하이게인</option></select></label>
+   <label class="sel">캐비닛
+    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option></select></label>
+   <div class="pwr"><span class="led" id="led"></span><span class="small" style="color:var(--pink)" id="pwrTxt">소리를 켜려면 아무 버튼이나 누르세요</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band play" aria-label="연주">
+ <div class="wrap">
+  <h2>연주하기</h2>
+  <div class="bar">
+   <button class="btn main" id="riff">데모 프레이즈 재생</button>
+   <button class="btn" id="stop">정지</button>
+   <button class="btn" id="mute" aria-pressed="false">팜 뮤트</button>
+   <button class="btn" id="pchord" aria-pressed="false">파워코드</button>
+   <button class="btn" id="vib" aria-pressed="false">비브라토</button>
+   <button class="btn" id="bend">누르는 동안 벤딩</button>
+   <label class="sel small" style="display:flex;gap:6px;align-items:center">기타 픽업
+    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="single">싱글코일</option></select></label>
+   <label class="sel small" style="display:flex;gap:6px;align-items:center">튜닝
+    <select id="tune" style="min-height:44px;border-radius:8px;font-size:16px"><option value="0">표준 E</option><option value="-1">반음 내림 E♭</option></select></label>
+  </div>
+  <div class="board"><div class="neck" id="neck"></div><div class="nums" id="nums"></div></div>
+  <p class="hint small">지판을 누르거나 드래그하면 연주됩니다. 키보드: 아래 세 줄 글자(Z~/, A~;, Q~P)가 지판에 표시된 스케일 음, 스페이스바는 벤딩. 데모 프레이즈는 각 스타일을 떠올리게 하는 오리지널 연습 프레이즈입니다.</p>
+  <div class="knobs" id="gtrKnobs" style="margin-top:8px"></div>
+ </div>
+</section>
+
+<section class="band pedals" aria-label="페달보드">
+ <div class="wrap">
+  <h2>페달보드</h2>
+  <div class="pb" id="pb"></div>
+ </div>
+</section>
+
+<section class="band file" aria-label="내 녹음">
+ <div class="wrap">
+  <h2>내 기타 녹음을 이 톤으로</h2>
+  <div class="drop" id="drop">
+   <p>이펙터 없이 깨끗하게 녹음한 기타(DI) 파일을 넣으면 선택한 톤으로 재생됩니다. WAV나 MP3를 끌어다 놓거나 고르세요.</p>
+   <input type="file" id="file" accept="audio/*">
+   <div class="bar" style="margin:0">
+    <button class="btn main" id="fplay" disabled>재생</button>
+    <button class="btn" id="fstop" disabled>정지</button>
+    <label class="chk"><input type="checkbox" id="floop" checked> 반복</label>
+    <span class="small" id="fname" style="color:#f3dcd6"></span>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>소리는 브라우저 안에서 합성됩니다(카플러스-스트롱 현 합성 + 앰프·캐비닛 모델링). 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
+
+<script>
+{
+/* ---------- data ---------- */
+const PED={
+ od:{hp:250,preF:720,preG:8,midF:800,midG:0,lp:5000,k0:2,k:25,asym:.05,kind:'tube',in:1,lvl:1.2},
+ treble:{hp:500,preF:2500,preG:5,midF:800,midG:0,lp:9000,k0:1.5,k:8,asym:.2,kind:'tube',in:1.5,lvl:1.4},
+ fuzz:{hp:40,preF:800,preG:0,midF:800,midG:0,lp:4500,k0:3,k:35,asym:.15,kind:'fuzz',in:1.2,lvl:1},
+ muff:{hp:80,preF:800,preG:0,midF:900,midG:-8,lp:3800,k0:8,k:70,asym:0,kind:'tube',in:1.5,lvl:1.1}
+};
+const VOX={
+ clean:{g1:1.5,g2:.5,asym:.05,lp:9000,midF:600},
+ vox:{g1:10,g2:3,asym:.2,lp:9500,midF:1000},
+ plexi:{g1:14,g2:3,asym:.15,lp:7000,midF:700},
+ hot:{g1:35,g2:5,asym:.1,lp:7500,midF:750},
+ modern:{g1:70,g2:8,asym:.05,lp:8500,midF:850}
+};
+const CAB={
+ greenback:{lp:4800,pk:1800,pkG:4,res:100,resG:3},
+ v30:{lp:5600,pk:2800,pkG:4,res:110,resG:2},
+ blue:{lp:6500,pk:2200,pkG:5,res:120,resG:1},
+ fane:{lp:6000,pk:1500,pkG:2,res:90,resG:3}
+};
+const PENT=[0,3,5,7,10];
+const mk=(o)=>Object.assign({master:5,vib:false,wah:{on:false,pos:5,auto:false},mod:{on:false,type:'chorus',rate:.8,depth:.4,mix:.35},delay:{on:false,time:.35,fb:.3,mix:.2},reverb:{on:true,decay:1.5,mix:.2},drive:{on:false,type:'od',drive:4,level:6}},o);
+const PRESETS=[
+ mk({id:'page',name:'Jimmy Page',era:'1969–1975 하드 블루스 록',rig:'레스폴 험버커 · 플렉시 마샬 100W · 테이프 에코',desc:'미드가 굵게 밀리는 크런치, 방 울림이 섞인 거친 질감.',pickup:'hum',gtrTone:8,tune:0,amp:{voice:'plexi',gain:7,bass:5,mid:7,treble:6.5,presence:5,tight:70},cab:'greenback',delay:{on:true,time:.28,fb:.3,mix:.18},reverb:{on:true,decay:1.6,mix:.25},key:9,scale:PENT,riff:'page'}),
+ mk({id:'vai',name:'Steve Vai',era:'1990년대 테크니컬 리드',rig:'아이바네즈 험버커 · 모던 하이게인 · 스테레오 코러스와 딜레이',desc:'끝없이 이어지는 서스테인, 매끈한 레가토, 넓게 퍼지는 공간감.',pickup:'hum',gtrTone:9,tune:0,vib:true,drive:{on:true,type:'od',drive:2,level:7},amp:{voice:'modern',gain:8,bass:5.5,mid:6,treble:6.5,presence:6.5,tight:140},cab:'v30',mod:{on:true,type:'chorus',rate:.6,depth:.4,mix:.35},delay:{on:true,time:.38,fb:.35,mix:.25},reverb:{on:true,decay:2.8,mix:.3},key:4,scale:[0,2,4,6,7,9,11],riff:'vai'}),
+ mk({id:'hendrix',name:'Jimi Hendrix',era:'1967–1970 사이키델릭',rig:'스트랫 싱글코일 · 퍼즈 · 유니바이브 · 플렉시 마샬',desc:'퍼즈가 찢어지는 질감에 출렁이는 유니바이브. 반음 내림 튜닝.',pickup:'single',gtrTone:8,tune:-1,drive:{on:true,type:'fuzz',drive:7,level:6},amp:{voice:'plexi',gain:6,bass:5,mid:6,treble:6,presence:6,tight:60},cab:'greenback',mod:{on:true,type:'univibe',rate:3,depth:.6,mix:.6},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'hendrix'}),
+ mk({id:'gilmour',name:'David Gilmour',era:'1970년대 프로그레시브',rig:'스트랫 싱글코일 · 빅 퍼즈 계열 · 하이와트 클린 · 긴 딜레이',desc:'두껍게 노래하는 리드, 길게 남는 딜레이와 홀 리버브.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'muff',drive:6,level:6},amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:6,presence:5.5,tight:70},cab:'fane',delay:{on:true,time:.44,fb:.42,mix:.35},reverb:{on:true,decay:3,mix:.35},key:2,scale:PENT,riff:'gilmour'}),
+ mk({id:'evh',name:'Eddie Van Halen',era:'1978–1984 브라운 사운드',rig:'험버커 프랑켄 스타일 · 핫로드 플렉시 · 페이저 · 플레이트 리버브',desc:'따뜻하게 포화된 브라운 톤에 느리게 도는 페이저. 반음 내림.',pickup:'hum',gtrTone:9,tune:-1,amp:{voice:'hot',gain:8,bass:5.5,mid:6.5,treble:7,presence:6,tight:90},cab:'greenback',mod:{on:true,type:'phaser',rate:.5,depth:.7,mix:.5},reverb:{on:true,decay:2.2,mix:.35},key:9,scale:PENT,riff:'evh'}),
+ mk({id:'slash',name:'Slash',era:'1987– 하드 록',rig:'레스폴 험버커 · 핫로드 마샬 · 와우',desc:'미드가 꽉 찬 끈적한 리드 톤. 와우를 켜면 더 그럴듯합니다. 반음 내림.',pickup:'hum',gtrTone:8,tune:-1,amp:{voice:'hot',gain:7.5,bass:5.5,mid:7,treble:6,presence:5.5,tight:90},cab:'v30',delay:{on:true,time:.35,fb:.25,mix:.18},reverb:{on:true,decay:1.5,mix:.2},key:4,scale:PENT,riff:'slash'}),
+ mk({id:'clapton',name:'Eric Clapton',era:'1966–1968 우먼 톤',rig:'SG 험버커 톤 노브 최소 · 플렉시 마샬 풀볼륨',desc:'톤 노브를 끝까지 줄여 만든 둥글고 목소리 같은 리드.',pickup:'hum',gtrTone:2,tune:0,amp:{voice:'plexi',gain:8,bass:6,mid:6,treble:5,presence:5,tight:60},cab:'greenback',reverb:{on:true,decay:1.5,mix:.2},key:9,scale:PENT,riff:'clapton'}),
+ mk({id:'may',name:'Brian May',era:'1970년대 아레나 록',rig:'싱글코일 홈메이드 기타 · 트레블 부스터 · AC30 · 긴 딜레이',desc:'트레블 부스터로 AC30을 밀어붙인 노래하는 듯한 톤.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'treble',drive:6,level:8},amp:{voice:'vox',gain:7,bass:5,mid:6,treble:6,presence:6,tight:80},cab:'blue',delay:{on:true,time:.45,fb:.45,mix:.3},reverb:{on:true,decay:2,mix:.25},key:9,scale:PENT,riff:'may'})
+];
+
+/* original practice phrases: [beats, ...'string.fret' + flags b=full bend h=half bend m=mute] */
+const RIFFS={
+ page:{bpm:96,seq:[[.5,'1.0m'],[.5,'1.0m'],[.5,'2.2'],[.25,'2.0'],[.25,'1.2'],[.5,'1.3'],[.5,'2.2h'],[.5,'1.0'],[.5,'0.3'],[.5,'0.5'],[.5,'1.0m'],[1,'1.5','2.7','3.7'],[.5,'1.3','2.5','3.5'],[.5,'1.0m'],[1,'1.5','2.7','3.7'],[2,'1.7','2.9','3.9']]},
+ vai:{bpm:116,seq:[[.25,'3.6'],[.25,'3.8'],[.25,'3.9'],[.25,'4.7'],[.25,'4.9'],[.25,'4.11'],[.25,'4.12'],[.25,'5.9'],[.25,'5.11'],[.25,'5.12'],[.25,'5.14'],[.25,'5.16'],[.25,'5.14'],[.25,'5.12'],[.25,'5.11'],[.25,'5.12'],[2.5,'5.14b'],[.25,'0.0m'],[.25,'0.0m'],[.25,'0.0m'],[.25,'0.0m'],[2,'0.0','1.2','2.2']]},
+ hendrix:{bpm:92,seq:[[.5,'0.0m'],[.5,'0.0m'],[1,'1.7','2.6','3.7','4.8'],[.5,'0.0m'],[1,'1.7','2.6','3.7','4.8'],[.5,'0.0m'],[.5,'4.12'],[.25,'4.15'],[.25,'5.12'],[.5,'3.14b'],[.5,'4.12'],[.5,'3.14'],[1.5,'3.12'],[1,'0.0','1.2','2.2']]},
+ gilmour:{bpm:66,seq:[[1,'3.7'],[1.5,'4.8b'],[.5,'4.10'],[2,'5.10'],[1,'4.10'],[1,'4.8'],[.5,'3.7'],[.5,'3.5'],[3,'3.7h']]},
+ evh:{bpm:126,seq:[...[12,5,8,12,5,8,12,4,8,12,4,8,12,5,9,12,5,9,12,5,10,12,5,10].map(f=>[1/3,'5.'+f]),[.5,'0.0m'],[.5,'0.0m'],[.5,'0.0m'],[1.5,'0.5','1.7','2.7']]},
+ slash:{bpm:108,seq:[[.25,'0.0m'],[.25,'0.0m'],[.5,'0.3'],[.25,'0.0m'],[.25,'0.0m'],[.5,'0.5'],[.25,'5.12'],[.25,'5.15'],[.25,'4.12'],[.25,'4.15'],[.5,'3.14b'],[.25,'4.12'],[.25,'4.15'],[.25,'5.12'],[.25,'4.15'],[2,'4.12h']]},
+ clapton:{bpm:70,seq:[[.5,'4.8'],[.5,'4.5'],[.5,'3.7h'],[.5,'3.5'],[1,'2.7'],[.5,'3.5'],[.5,'2.7'],[1,'3.7b'],[.5,'4.5'],[.5,'3.7'],[2,'2.7']]},
+ may:{bpm:100,seq:[[.5,'5.12'],[.5,'5.10'],[.5,'4.12'],[.5,'4.10'],[1,'5.8'],[1,'5.10b'],[.5,'5.12'],[.5,'5.10'],[.5,'4.13'],[.5,'4.12'],[2,'5.12']]}
+};
+
+const STR=[40,45,50,55,59,64];
+const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const KEYS='zxcvbnm,./asdfghjkl;qwertyuiop';
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const get=(o,p)=>p.split('.').reduce((a,k)=>a[k],o);
+const put=(o,p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((a,x)=>a[x],o)[l]=v};
+
+let S=clone(PRESETS[0]),cur='page',ac=null,N={},lastDecay=null,keymap={};
+let mute=false,pchord=false;
+const live=new Set(),voices=new Array(6).fill(null);
+
+/* ---------- UI build ---------- */
+const knob=(p,l,min,max,step)=>`<label class="kn"><span class="dial"></span><input type="range" id="k-${p.replace('.','-')}" data-p="${p}" min="${min}" max="${max}" step="${step}" aria-label="${l}"><span>${l}</span><output></output></label>`;
+$('ampKnobs').innerHTML=[['amp.gain','게인'],['amp.bass','베이스'],['amp.mid','미들'],['amp.treble','트레블'],['amp.presence','프레즌스'],['master','마스터']].map(([p,l])=>knob(p,l,0,10,.1)).join('');
+$('gtrKnobs').innerHTML=knob('gtrTone','기타 톤 노브',0,10,.1)+knob('amp.tight','저음 타이트',40,200,1);
+
+const PEDALS=[
+ {k:'drive',t:'드라이브',bg:'#2f7d4a',sel:[['od','오버드라이브'],['treble','트레블 부스터'],['fuzz','퍼즈'],['muff','빅 퍼즈 디스토션']],kn:[['drive','드라이브',0,10,.1],['level','레벨',0,10,.1]]},
+ {k:'wah',t:'와우',bg:'#34343a',kn:[['pos','페달 위치',0,10,.1]],chk:['auto','자동 와우']},
+ {k:'mod',t:'모듈레이션',bg:'#2b63a6',sel:[['chorus','코러스'],['phaser','페이저'],['univibe','유니바이브'],['flanger','플랜저']],kn:[['rate','속도',.1,6,.05],['depth','깊이',0,1,.01],['mix','믹스',0,1,.01]]},
+ {k:'delay',t:'딜레이',bg:'#4f7f86',kn:[['time','시간(초)',.05,1,.01],['fb','반복',0,.85,.01],['mix','믹스',0,.7,.01]]},
+ {k:'reverb',t:'리버브',bg:'#6a4b93',kn:[['decay','길이(초)',.5,5,.1],['mix','믹스',0,.7,.01]]}
+];
+$('pb').innerHTML=PEDALS.map(d=>`<div class="ped" style="background:${d.bg}">
+ <div class="top"><h3>${d.t}</h3><span class="led" id="led-${d.k}"></span></div>
+ ${d.sel?`<select id="s-${d.k}" data-p="${d.k}.type" aria-label="${d.t} 종류">${d.sel.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`:''}
+ <div class="knobs">${d.kn.map(([p,l,a,b,s])=>knob(d.k+'.'+p,l,a,b,s)).join('')}</div>
+ ${d.chk?`<label class="chk"><input type="checkbox" id="c-${d.k}" data-p="${d.k}.${d.chk[0]}"> ${d.chk[1]}</label>`:''}
+ <button class="fs" id="fs-${d.k}" data-k="${d.k}" aria-pressed="false" aria-label="${d.t} 켜기/끄기"></button>
+</div>`).join('');
+
+$('rail').innerHTML=PRESETS.map(p=>`<button class="pc" data-id="${p.id}" aria-pressed="false"><b>${p.name}</b><span>${p.era}</span><i>${p.rig}</i></button>`).join('');
+
+/* fretboard */
+const gauges=[3,2.5,2,1.6,1.2,1];
+$('neck').innerHTML=[5,4,3,2,1,0].map(s=>`<div class="str" style="--h:${gauges[s]}px">${Array.from({length:16},(_,f)=>`<button class="c" data-s="${s}" data-f="${f}" aria-label="${s+1}번째 줄 ${f}프렛 ${NOTE[(STR[s]+f)%12]}"><i></i></button>`).join('')}</div>`).join('');
+$('nums').innerHTML=Array.from({length:16},(_,f)=>`<span class="${[3,5,7,9,12,15].includes(f)?'m':''}">${f||'개방'}</span>`).join('');
+const cells=[...document.querySelectorAll('.c')];
+const cellAt=(s,f)=>cells.find(c=>+c.dataset.s===s&&+c.dataset.f===f);
+
+function markScale(){
+ const P=PRESETS.find(p=>p.id===cur), set=new Set(P.scale.map(i=>(P.key+i)%12));
+ const pos=((P.key-4+12)%12)||12;
+ const lo=Math.max(0,pos-1),hi=pos+3, list=[];
+ for(let s=0;s<6;s++)for(let f=lo;f<=Math.min(15,hi+(s===4?1:0));f++) if(set.has((STR[s]+f)%12)) list.push([STR[s]+f,s,f]);
+ for(let f=hi+1;f<=15;f++) if(set.has((STR[5]+f)%12)) list.push([STR[5]+f,5,f]);
+ list.sort((a,b)=>a[0]-b[0]);
+ const seen=new Set(), uniq=list.filter(x=>!seen.has(x[0])&&seen.add(x[0]));
+ keymap={};
+ cells.forEach(c=>{c.className='c';c.firstChild.textContent=''});
+ cells.forEach(c=>{const pc=(STR[+c.dataset.s]+ +c.dataset.f)%12; if(set.has(pc)) c.classList.add(pc===P.key?'rt':'sc');});
+ uniq.slice(0,KEYS.length).forEach((x,i)=>{keymap[KEYS[i]]=[x[1],x[2]]; const c=cellAt(x[1],x[2]); if(c)c.firstChild.textContent=KEYS[i].toUpperCase();});
+}
+
+/* ---------- sync UI with state ---------- */
+const dial=inp=>{const r=(inp.value-inp.min)/(inp.max-inp.min); inp.previousElementSibling.style.setProperty('--r',(-135+270*r)+'deg'); inp.parentNode.querySelector('output').textContent=(+inp.value).toFixed(inp.step<.1?2:(inp.step<1?1:0));};
+function sync(){
+ document.querySelectorAll('input[type=range][data-p]').forEach(i=>{i.value=get(S,i.dataset.p);dial(i)});
+ document.querySelectorAll('select[data-p]').forEach(s=>s.value=get(S,s.dataset.p));
+ document.querySelectorAll('input[type=checkbox][data-p]').forEach(c=>c.checked=!!get(S,c.dataset.p));
+ $('voice').value=S.amp.voice; $('cab').value=S.cab; $('pickup').value=S.pickup; $('tune').value=String(S.tune);
+ PEDALS.forEach(d=>{const on=!!S[d.k].on; $('fs-'+d.k).setAttribute('aria-pressed',on); $('led-'+d.k).classList.toggle('on',on)});
+ $('vib').setAttribute('aria-pressed',!!S.vib);
+ const P=PRESETS.find(p=>p.id===cur);
+ $('bName').textContent=P.name; $('bDesc').textContent=P.desc; $('bRig').textContent=P.rig;
+ document.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
+}
+function load(id,state){cur=id; S=state?clone(state):clone(PRESETS.find(p=>p.id===id)); sync(); markScale(); apply(true);}
+
+/* ---------- audio ---------- */
+function curve(k,asym,kind){
+ const n=2048,c=new Float32Array(n); let m=0;
+ for(let i=0;i<n;i++){const x=i/(n-1)*2-1; let y;
+  if(kind==='fuzz'){const z=x+asym; y=z>0?1-Math.exp(-k*z):-(1-Math.exp(k*z*.8))*.9;}
+  else y=Math.tanh(k*(x+asym))-Math.tanh(k*asym);
+  c[i]=y; m=Math.max(m,Math.abs(y));}
+ for(let i=0;i<n;i++)c[i]/=m||1;
+ return c;
+}
+function ir(sec){
+ const sr=ac.sampleRate,len=Math.floor(sr*sec),b=ac.createBuffer(2,len,sr),pre=Math.floor(sr*.012);
+ for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;
+  for(let i=pre;i<len;i++){lp=lp*.55+(Math.random()*2-1)*.45; d[i]=lp*Math.exp(-6.9*(i-pre)/(len-pre));}}
+ return b;
+}
+const cache=new Map();
+function ksBuf(freq,m){
+ const key=freq.toFixed(2)+(m?'m':'');
+ if(cache.has(key))return cache.get(key);
+ const sr=ac.sampleRate,dur=m?.4:3.4,len=Math.floor(sr*dur),out=new Float32Array(len);
+ const P=sr/freq; let n0=Math.max(2,Math.floor(P-.5)); const fr=P-.5-n0, C=(1-fr)/(1+fr);
+ const buf=new Float32Array(n0); let lp=0; const br=m?.2:.6;
+ for(let i=0;i<n0;i++){lp+=br*((Math.random()*2-1)-lp); buf[i]=lp;}
+ const pp=Math.max(1,Math.round(n0*.12)),tmp=buf.slice();
+ for(let i=0;i<n0;i++)buf[i]=tmp[i]-(i>=pp?tmp[i-pp]:0);
+ let mean=0;for(const v of buf)mean+=v;mean/=n0; let mx=0;
+ for(let i=0;i<n0;i++){buf[i]-=mean;mx=Math.max(mx,Math.abs(buf[i]));}
+ for(let i=0;i<n0;i++)buf[i]/=mx||1;
+ const t60=m?.22:Math.max(1.4,4.6-(freq-80)/280), dec=Math.pow(.001,1/(t60*freq));
+ let prev=0,ax=0,ay=0,idx=0;
+ for(let n=0;n<len;n++){const x=buf[idx],avg=.5*(x+prev);prev=x;const y=C*avg+ax-C*ay;ax=avg;ay=y;buf[idx]=y*dec;out[n]=x*.6;if(++idx>=n0)idx=0;}
+ const f=Math.floor(sr*.05); for(let i=0;i<f;i++)out[len-1-i]*=i/f;
+ const ab=ac.createBuffer(1,len,sr); ab.getChannelData(0).set(out); cache.set(key,ab); return ab;
+}
+
+function build(){
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ const g=(v=1)=>{const x=ac.createGain();x.gain.value=v;return x};
+ const bq=(t,f,q,gn)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;if(q!=null)b.Q.value=q;if(gn!=null)b.gain.value=gn;return b};
+ const sh=()=>{const w=ac.createWaveShaper();w.oversample='4x';return w};
+ const lfo=(f)=>{const o=ac.createOscillator();o.frequency.value=f;o.start();return o};
+ N.in=g(); N.pick=bq('lowpass',4000,1.5); N.gtone=bq('lowpass',8000,.5);
+ N.in.connect(N.pick).connect(N.gtone);
+ // wah
+ N.wahDry=g(); N.wah=bq('bandpass',800,5); N.wahWet=g(0); N.wahOut=g();
+ N.gtone.connect(N.wahDry).connect(N.wahOut); N.gtone.connect(N.wah).connect(N.wahWet).connect(N.wahOut);
+ N.wahL=lfo(1.3); N.wahLG=g(0); N.wahL.connect(N.wahLG).connect(N.wah.frequency);
+ // drive pedal
+ N.pDry=g(); N.pHp=bq('highpass',100,.7); N.pPre=bq('peaking',720,.8,0); N.pGain=g(); N.pSh=sh(); N.pMid=bq('peaking',800,.7,0); N.pPost=bq('lowpass',6000,.7); N.pLvl=g(0); N.pOut=g();
+ N.wahOut.connect(N.pDry).connect(N.pOut);
+ N.wahOut.connect(N.pHp).connect(N.pPre).connect(N.pGain).connect(N.pSh).connect(N.pMid).connect(N.pPost).connect(N.pLvl).connect(N.pOut);
+ // amp
+ N.tight=bq('highpass',80,.7); N.a1=sh(); N.inter=bq('highpass',60,.6); N.interLp=bq('lowpass',8000,.6); N.a2=sh();
+ N.bass=bq('lowshelf',120,null,0); N.mid=bq('peaking',650,.8,0); N.treb=bq('highshelf',2800,null,0); N.pres=bq('highshelf',5000,null,0);
+ N.pOut.connect(N.tight).connect(N.a1).connect(N.inter).connect(N.interLp).connect(N.a2).connect(N.bass).connect(N.mid).connect(N.treb).connect(N.pres);
+ // cab
+ N.cHp=bq('highpass',85,.8); N.cRes=bq('peaking',110,1.2,3); N.cNotch=bq('peaking',400,1,-3); N.cPk=bq('peaking',2500,1.2,3); N.cLp1=bq('lowpass',5000,.9); N.cLp2=bq('lowpass',7500,.6);
+ N.pres.connect(N.cHp).connect(N.cRes).connect(N.cNotch).connect(N.cPk).connect(N.cLp1).connect(N.cLp2);
+ const cab=N.cLp2;
+ // modulation
+ N.mDry=g(); N.mOut=g(); cab.connect(N.mDry).connect(N.mOut); N.mods={};
+ { const d=ac.createDelay(.05); d.delayTime.value=.012; const l=lfo(.8),lg=g(0),w=g(0); l.connect(lg).connect(d.delayTime); cab.connect(d).connect(w).connect(N.mOut);
+   N.mods.chorus={w,l,dep:(v,set)=>set(lg.gain,v*.004)}; }
+ { const d=ac.createDelay(.05); d.delayTime.value=.003; const fb=g(.6),l=lfo(.25),lg=g(0),w=g(0); l.connect(lg).connect(d.delayTime); d.connect(fb).connect(d); cab.connect(d).connect(w).connect(N.mOut);
+   N.mods.flanger={w,l,dep:(v,set)=>set(lg.gain,v*.0025)}; }
+ const allp=(bases,name,k,trem)=>{ const l=lfo(1),w=g(0),gs=[]; let node=cab;
+   bases.forEach(b=>{const a=bq('allpass',b,.7),lg=g(0); l.connect(lg).connect(a.frequency); node.connect(a); node=a; gs.push([lg,b]);});
+   let amp=null; if(trem){amp=g(1); const tg=g(0); l.connect(tg).connect(amp.gain); gs.tg=tg; node.connect(amp); node=amp;}
+   node.connect(w).connect(N.mOut);
+   N.mods[name]={w,l,dep:(v,set)=>{gs.forEach(([lg,b])=>set(lg.gain,b*k*v)); if(gs.tg)set(gs.tg.gain,v*.25);}}; };
+ allp([300,600,1200,2400],'phaser',.8,false);
+ allp([150,400,900,2000],'univibe',.6,true);
+ // delay
+ N.dOut=g(); N.mOut.connect(N.dOut); N.dl=ac.createDelay(2); N.dLp=bq('lowpass',3200,.5); N.dFb=g(0); N.dWet=g(0);
+ N.mOut.connect(N.dl).connect(N.dLp).connect(N.dWet).connect(N.dOut); N.dLp.connect(N.dFb).connect(N.dl);
+ // reverb
+ N.master=g(.2); N.conv=ac.createConvolver(); N.rWet=g(0);
+ N.dOut.connect(N.master); N.dOut.connect(N.conv).connect(N.rWet).connect(N.master);
+ N.comp=ac.createDynamicsCompressor(); N.comp.threshold.value=-10; N.comp.ratio.value=8;
+ N.an=ac.createAnalyser(); N.an.fftSize=2048;
+ N.master.connect(N.comp).connect(N.an).connect(ac.destination);
+ // pitch controls shared by all voices
+ N.bend=ac.createConstantSource(); N.bend.offset.value=0; N.bend.start();
+ N.vib=lfo(5.6); N.vibG=g(0); N.vib.connect(N.vibG);
+ $('led').classList.add('on'); $('pwrTxt').textContent='전원 켜짐';
+}
+function boot(){ if(!ac){build(); apply(true);} if(ac.state==='suspended') ac.resume(); }
+
+function apply(full){
+ if(!ac)return;
+ const t=ac.currentTime, set=(p,v)=>p.setTargetAtTime(v,t,.02);
+ const pk=S.pickup==='hum'?{f:3000,q:1.8,g:1.15}:{f:5200,q:2.4,g:.85};
+ set(N.pick.frequency,pk.f); set(N.pick.Q,pk.q); set(N.in.gain,pk.g);
+ set(N.gtone.frequency,600*Math.pow(16,S.gtrTone/10));
+ const w=S.wah; set(N.wahDry.gain,w.on?.12:1); set(N.wahWet.gain,w.on?1.8:0);
+ if(w.on&&w.auto){set(N.wah.frequency,1100);set(N.wahLG.gain,750);} else {set(N.wah.frequency,400*Math.pow(5.5,w.pos/10));set(N.wahLG.gain,0);}
+ const d=S.drive,D=PED[d.type];
+ set(N.pDry.gain,d.on?0:1); set(N.pLvl.gain,d.on?D.lvl*d.level/10:0);
+ set(N.pHp.frequency,D.hp); set(N.pPre.frequency,D.preF); set(N.pPre.gain,D.preG); set(N.pMid.frequency,D.midF); set(N.pMid.gain,D.midG); set(N.pPost.frequency,D.lp); set(N.pGain.gain,D.in);
+ N.pSh.curve=curve(D.k0+d.drive/10*D.k,D.asym,D.kind);
+ const a=S.amp,V=VOX[a.voice],ag=a.gain/10;
+ N.a1.curve=curve(1+ag*ag*V.g1,V.asym,'tube'); N.a2.curve=curve(1+ag*V.g2,V.asym*.5,'tube');
+ set(N.tight.frequency,a.tight); set(N.interLp.frequency,V.lp);
+ set(N.bass.gain,(a.bass-5)*2.4); set(N.mid.frequency,V.midF); set(N.mid.gain,(a.mid-5)*2.2); set(N.treb.gain,(a.treble-5)*2.2); set(N.pres.gain,(a.presence-5)*1.8);
+ const c=CAB[S.cab]; set(N.cLp1.frequency,c.lp); set(N.cPk.frequency,c.pk); set(N.cPk.gain,c.pkG); set(N.cRes.frequency,c.res); set(N.cRes.gain,c.resG);
+ const m=S.mod;
+ for(const [k,o] of Object.entries(N.mods)){ set(o.w.gain,m.on&&k===m.type?m.mix:0); set(o.l.frequency,m.rate); o.dep(m.depth,set); }
+ set(N.mDry.gain,m.on?1-m.mix*.4:1);
+ const e=S.delay; set(N.dl.delayTime,e.time); set(N.dFb.gain,e.on?e.fb:0); set(N.dWet.gain,e.on?e.mix:0);
+ const r=S.reverb; if(full&&r.decay!==lastDecay){N.conv.buffer=ir(r.decay);lastDecay=r.decay;}
+ set(N.rWet.gain,r.on?r.mix*1.4:0);
+ set(N.master.gain,.04*S.master);
+ set(N.vibG.gain,S.vib?(cur==='vai'?40:25):0);
+}
+
+/* ---------- playing ---------- */
+function flash(s,f,at){
+ const c=cellAt(s,f); if(!c)return;
+ setTimeout(()=>{c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),160)},Math.max(0,(at-ac.currentTime)*1000));
+}
+function pluck(s,f,at,o={}){
+ boot();
+ const t=Math.max(ac.currentTime+.005,at||0);
+ const src=ac.createBufferSource(); src.buffer=ksBuf(440*2**((STR[s]+f+S.tune-69)/12),o.mute??mute);
+ const gn=ac.createGain(); gn.gain.value=o.vel??.9;
+ src.connect(gn).connect(N.in); N.bend.connect(src.detune); N.vibG.connect(src.detune);
+ if(o.bend){src.detune.setValueAtTime(0,t+.12); src.detune.linearRampToValueAtTime(o.bend,t+.32);}
+ const old=voices[s]; if(old){old.g.gain.setTargetAtTime(0,t,.008); try{old.src.stop(t+.08)}catch(_){}}
+ voices[s]={src,g:gn}; live.add(src); src.onended=()=>live.delete(src);
+ src.start(t); flash(s,f,t);
+}
+function chordAt(s,f,at){
+ pluck(s,f,at);
+ if(!pchord||s>3)return;
+ const up=(x)=>x===3?3:2;
+ pluck(s+1,f+2,at); if(s+2<=5) pluck(s+2,f+up(s+1)-(s+1===4?0:0),at);
+}
+function stopAll(){ if(!ac)return; const t=ac.currentTime; live.forEach(x=>{try{x.stop(t+.03)}catch(_){}}); voices.fill(null); }
+function playRiff(){
+ boot(); stopAll();
+ const R=RIFFS[PRESETS.find(p=>p.id===cur).riff], beat=60/R.bpm; let t=ac.currentTime+.1;
+ for(const [b,...notes] of R.seq){
+  for(const n of notes){const [s,rest]=n.split('.'); const f=parseInt(rest,10);
+   pluck(+s,f,t,{mute:rest.includes('m'),bend:rest.includes('b')?200:rest.includes('h')?100:0,vel:rest.includes('m')?.75:.9});}
+  t+=b*beat;
+ }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+ const i=e.target; if(!i.dataset||!i.dataset.p)return;
+ put(S,i.dataset.p,i.type==='checkbox'?i.checked:i.type==='range'?+i.value:i.value);
+ if(i.type==='range')dial(i); apply(false);
+});
+document.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.p) apply(true); });
+$('voice').onchange=e=>{S.amp.voice=e.target.value;boot();apply()};
+$('cab').onchange=e=>{S.cab=e.target.value;boot();apply()};
+$('pickup').onchange=e=>{S.pickup=e.target.value;boot();apply()};
+$('tune').onchange=e=>{S.tune=+e.target.value;cache.clear()};
+$('rail').onclick=e=>{const b=e.target.closest('.pc'); if(!b)return; boot(); load(b.dataset.id); playRiff();};
+$('pb').addEventListener('click',e=>{const b=e.target.closest('.fs'); if(!b)return; boot(); const k=b.dataset.k; S[k].on=!S[k].on; sync(); apply(true);});
+$('riff').onclick=playRiff;
+$('stop').onclick=()=>{stopAll(); fileStop();};
+const tog=(id,fn)=>$(id).onclick=()=>{const v=fn(); $(id).setAttribute('aria-pressed',v); boot(); apply();};
+tog('mute',()=>mute=!mute);
+tog('pchord',()=>pchord=!pchord);
+tog('vib',()=>S.vib=!S.vib);
+const bendOn=()=>{boot(); N.bend.offset.setTargetAtTime(200,ac.currentTime,.05)}, bendOff=()=>{if(ac)N.bend.offset.setTargetAtTime(0,ac.currentTime,.05)};
+$('bend').addEventListener('pointerdown',bendOn); ['pointerup','pointerleave','pointercancel'].forEach(ev=>$('bend').addEventListener(ev,bendOff));
+
+let down=false,last=null;
+$('neck').addEventListener('pointerdown',e=>{const c=e.target.closest('.c'); if(!c)return; e.preventDefault(); down=true; last=c; chordAt(+c.dataset.s,+c.dataset.f);});
+$('neck').addEventListener('pointermove',e=>{ if(!down)return; const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.c'); if(c&&c!==last){last=c; pluck(+c.dataset.s,+c.dataset.f,0,{vel:.7});}});
+window.addEventListener('pointerup',()=>{down=false;last=null});
+$('neck').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('c')){e.preventDefault(); chordAt(+e.target.dataset.s,+e.target.dataset.f);} });
+
+const typing=()=>['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName);
+window.addEventListener('keydown',e=>{
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||typing())return;
+ if(e.code==='Space'&&!document.activeElement?.classList.contains('c')&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();bendOn();return;}
+ const k=keymap[e.key.toLowerCase()]; if(k){e.preventDefault(); chordAt(k[0],k[1]);}
+});
+window.addEventListener('keyup',e=>{ if(e.code==='Space')bendOff(); });
+
+/* file */
+let fbuf=null,fsrc=null;
+async function loadFile(f){
+ if(!f)return; boot(); $('fname').textContent='불러오는 중…';
+ try{ fbuf=await ac.decodeAudioData(await f.arrayBuffer()); $('fname').textContent=f.name+' · '+fbuf.duration.toFixed(1)+'초'; $('fplay').disabled=false; $('fstop').disabled=false; }
+ catch(_){ $('fname').textContent='이 파일은 읽을 수 없습니다. WAV나 MP3로 시도해 보세요.'; }
+}
+function fileStop(){ if(fsrc){try{fsrc.stop()}catch(_){} fsrc=null;} }
+$('file').onchange=e=>loadFile(e.target.files[0]);
+$('fplay').onclick=()=>{ if(!fbuf)return; boot(); fileStop(); fsrc=ac.createBufferSource(); fsrc.buffer=fbuf; fsrc.loop=$('floop').checked; fsrc.connect(N.gtone); fsrc.start(); };
+$('fstop').onclick=fileStop;
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');loadFile(e.dataTransfer.files[0])});
+
+/* scope */
+const cv=$('scope'),cx=cv.getContext('2d'); let data=null;
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,w,h);
+ cx.strokeStyle='#3fd6c455'; cx.lineWidth=1; cx.beginPath(); cx.moveTo(0,h/2); cx.lineTo(w,h/2); cx.stroke();
+ cx.strokeStyle='#3fd6c4'; cx.lineWidth=2; cx.beginPath();
+ if(ac){ if(!data)data=new Float32Array(N.an.fftSize); N.an.getFloatTimeDomainData(data);
+  for(let i=0;i<data.length;i++){const x=i/(data.length-1)*w,y=h/2-data[i]*h*.42; i?cx.lineTo(x,y):cx.moveTo(x,y);} }
+ else { cx.moveTo(0,h/2); cx.lineTo(w,h/2); }
+ cx.stroke(); requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* start */
+window.claude?.hot?.snapshot?.(()=>({cur,S}));
+const start=(d)=>{ if(d&&d.cur&&d.S) load(d.cur,d.S); else load('page'); };
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
