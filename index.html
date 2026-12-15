@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기타 톤 머신</title>
-<meta name="claude:search" content="웹 오디오로 만든 기타 앰프 시뮬레이터. 지미 페이지, 스티브 바이, 지미 헨드릭스 등 유명 기타리스트 스타일 프리셋을 고르면 녹음된 클린 기타 음이 거치는 앰프, 페달, 캐비닛 설정이 바뀌고, 화면 지판이나 키보드로 직접 연주하거나 데모 프레이즈를 들을 수 있고, 일부 프리셋은 인트로·리프·솔로처럼 곡 구간별 톤으로 나뉜다. 버건디 톨렉스 앰프 헤드와 컴프레서, 와우, 옥타브 퍼즈, 부스터, 드라이브, 그래픽 EQ, 모듈레이션, 트레몰로, 딜레이, 리버브 10개 페달보드 모양의 화면이다. 톤 프리셋, 앰프 모델러, 멀티 이펙터와 비슷하다.">
+<meta name="claude:search" content="웹 오디오로 만든 기타 앰프 시뮬레이터. 지미 페이지, 스티브 바이, 지미 헨드릭스 등 유명 기타리스트 스타일 프리셋을 고르면 녹음된 클린 기타 음이 거치는 앰프, 페달, 캐비닛 설정이 바뀌고, 화면 지판이나 키보드로 직접 연주하거나 데모 프레이즈를 들을 수 있고, 일부 프리셋은 카드 아래에서 클린·크런치·리드·솔로 같은 톤을 고를 수 있다. 버건디 톨렉스 앰프 헤드와 컴프레서, 와우, 옥타브 퍼즈, 부스터, 드라이브, 그래픽 EQ, 모듈레이션, 트레몰로, 딜레이, 리버브 10개 페달보드 모양의 화면이다. 톤 프리셋, 앰프 모델러, 멀티 이펙터와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -117,6 +117,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
 
 <section class="band presets" aria-label="기타리스트 프리셋">
  <div class="wrap"><div class="rail" id="rail"></div>
+ <div class="bar" id="scenes" hidden style="margin:4px 0 10px"></div>
  <p class="small">각 프리셋은 알려진 장비 특성을 신호처리로 근사한 설정입니다. 원곡이나 해당 기타리스트의 녹음을 사용하지 않았고, 데모 프레이즈도 원곡이 아닌 오리지널입니다.</p></div>
 </section>
 
@@ -135,7 +136,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
    <label class="sel">앰프 채널
     <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="superkill">개조 1959 슈퍼리드 (Superkill)</option><option value="modern">모던 하이게인</option></select></label>
    <label class="sel">캐비닛
-    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30 (마샬 1960)</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
+    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30 (마샬 1960)</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="v30sm57">1960 4x12 V30 + SM57 (Slash 녹음 기준)</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
    <div class="pwr"><span class="led" id="led"></span><span class="small" style="color:var(--pink)" id="pwrTxt">소리를 켜려면 아무 버튼이나 누르세요</span></div>
   </div>
  </div>
@@ -144,7 +145,6 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
 <section class="band play" aria-label="연주">
  <div class="wrap">
   <h2>연주하기</h2>
-  <div class="bar" id="scenes" hidden></div>
   <div class="bar">
    <button class="btn main" id="riff">데모 프레이즈 재생</button>
    <button class="btn" id="stop">정지</button>
@@ -187,7 +187,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   </div>
  </div>
 </section>
-<footer><p style="margin:0 0 6px">Slash와 Paradise City 프리셋은 공개 자료를 참고했습니다: <a href="https://guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction" style="color:inherit">Guitar World의 Welcome to the Jungle 톤 분석</a>(앰프·노브 값), <a href="https://www.guitarworld.com/features/slashs-guitar-gear-everything-you-need-to-nail-the-guns-n-roses-legends-sound" style="color:inherit">Guitar World의 Slash 장비 정리</a>(코러스, 옥타브 퍼즈), <a href="https://musicstrive.com/slash-guitar-tone" style="color:inherit">Musicstrive</a>(Paradise City 노브 값), <a href="https://slashparadise.com/equipment/effects-slash.php" style="color:inherit">Slash Paradise</a>(GE-7, DD-3). 자료마다 값이 조금씩 다르고 녹음실 마이크와 믹싱의 영향도 있어 근사치입니다.</p>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
+<footer><p style="margin:0 0 6px">Slash 프리셋은 공개 자료와 사용자가 준 장비 조사 문서(1985–1993)를 참고했습니다: <a href="https://guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction" style="color:inherit">Guitar World의 Welcome to the Jungle 톤 분석</a>(앰프·노브 값), <a href="https://www.guitarworld.com/features/slashs-guitar-gear-everything-you-need-to-nail-the-guns-n-roses-legends-sound" style="color:inherit">Guitar World의 Slash 장비 정리</a>(코러스, 옥타브 퍼즈), <a href="https://musicstrive.com/slash-guitar-tone" style="color:inherit">Musicstrive</a>(Paradise City 노브 값), <a href="https://slashparadise.com/equipment/effects-slash.php" style="color:inherit">Slash Paradise</a>(GE-7, DD-3). 자료마다 값이 조금씩 다르고 녹음실 마이크와 믹싱의 영향도 있어 근사치입니다.</p>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
 
 <script>
 {
@@ -211,6 +211,7 @@ const CAB={
  v30:{lp:4900,pk:2800,pkG:4,res:110,resG:2,nG:-3},
  blue:{lp:6500,pk:2200,pkG:5,res:120,resG:1,nG:-2},
  fane:{lp:6000,pk:1500,pkG:2,res:90,resG:3,nG:-2},
+ v30sm57:{lp:4900,pk:2200,pkG:-1,res:110,resG:2,nG:-3},
  m1960:{lp:3900,pk:1100,pkG:4,res:105,resG:3,nG:0}
 };
 const PENT=[0,3,5,7,10];
@@ -223,16 +224,17 @@ const PRESETS=[
  mk({id:'hendrix',name:'Jimi Hendrix',era:'1967–1970 사이키델릭',rig:'스트랫 싱글코일 · 퍼즈 · 유니바이브 · 플렉시 마샬',desc:'퍼즈가 찢어지는 질감에 출렁이는 유니바이브. 반음 내림 튜닝.',pickup:'single',gtrTone:8,tune:-1,drive:{on:true,type:'fuzz',drive:7,level:6},amp:{voice:'plexi',gain:6,bass:5,mid:6,treble:6,presence:6,tight:60},cab:'greenback',mod:{on:true,type:'univibe',rate:3,depth:.6,mix:.6},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'hendrix'}),
  mk({id:'gilmour',name:'David Gilmour',era:'1970년대 프로그레시브',rig:'스트랫 싱글코일 · 빅 퍼즈 계열 · 하이와트 클린 · 긴 딜레이',desc:'두껍게 노래하는 리드, 길게 남는 딜레이와 홀 리버브.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'muff',drive:6,level:6},amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:6,presence:5.5,tight:70},cab:'fane',delay:{on:true,time:.44,fb:.42,mix:.35},reverb:{on:true,decay:3,mix:.35},key:2,scale:PENT,riff:'gilmour',comp:{on:true,sustain:5,level:5}}),
  mk({id:'evh',name:'Eddie Van Halen',era:'1978–1984 브라운 사운드',rig:'험버커 프랑켄 스타일 · 핫로드 플렉시 · 페이저 · 플레이트 리버브',desc:'따뜻하게 포화된 브라운 톤에 느리게 도는 페이저. 반음 내림.',pickup:'hum',gtrTone:9,tune:-1,amp:{voice:'hot',gain:8,bass:5.5,mid:6.5,treble:7,presence:6,tight:90},cab:'greenback',mod:{on:true,type:'phaser',rate:.5,depth:.7,mix:.5},reverb:{on:true,decay:2.2,mix:.35},key:9,scale:PENT,riff:'evh',eq:{on:true,b400:2,b800:4,b1600:2,level:4}}),
- mk({id:'slash',name:'Slash',era:'건즈 앤 로지스 · Appetite 녹음 세팅',rig:'데릭 \'59 레스폴 레플리카 · 알니코 II 프로 · 개조 1959 슈퍼리드 · 1960 4x12 V30 · 크라이베이비',desc:'공개된 녹음 세팅을 그대로: 볼륨 10, 프레즌스 8, 베이스 5, 미들 8.5, 트레블 7. 반음 내림 튜닝.',pickup:'alnico',gtrTone:10,tune:-1,amp:{voice:'superkill',gain:10,bass:5,mid:8.5,treble:7,presence:8,tight:90},cab:'v30',wah:{on:false,pos:4.5,auto:false},delay:{on:true,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.3,mix:.16},key:4,scale:PENT,riff:'slash'}),
+ mk({id:'slash',name:'Slash',era:'건즈 앤 로지스 1985–1993 · 톤 6가지',rig:'데릭 \'59 레스폴 레플리카 · 알니코 II 프로 · 개조 1959 슈퍼리드 · 1960 4x12 V30 · SM57',desc:'카드 아래에서 톤을 고르세요. 반음 내림 튜닝, 게인은 페달이 아니라 앰프에서.',pickup:'alnico',gtrTone:10,tune:-1,amp:{voice:'superkill',gain:10,bass:5,mid:8.5,treble:7,presence:8,tight:90},cab:'v30sm57',wah:{on:false,pos:4.5,auto:false},delay:{on:false,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.2,mix:.12},key:4,scale:PENT,riff:'pcRiff',
+  scenes:[
+   {name:'클린 (볼륨 줄임 + 코러스)',riff:'pcIntro',set:{amp:{gain:2,bass:5,mid:6,treble:6.5,presence:6},mod:{on:true,type:'chorus',rate:.6,depth:.5,mix:.45},reverb:{on:true,decay:1.8,mix:.25}}},
+   {name:'크런치 리듬 (Appetite 리프)',riff:'pcRiff',set:{amp:{gain:8.5,bass:4.5,mid:7.5,treble:6,presence:6}}},
+   {name:'녹음 분석값 + 318ms 딜레이',riff:'slJungle',set:{delay:{on:true,time:.318,fb:.3,mix:.3}}},
+   {name:'리드 (와우)',riff:'slash',set:{amp:{bass:4.5,mid:7.5,treble:5.5,presence:5.5},delay:{on:true,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.3,mix:.16}}},
+   {name:'솔로 부스트 (GE-7 + DD-3)',riff:'pcSolo',set:{eq:{on:true,b100:-3,b200:0,b400:2,b800:6,b1600:4,b3200:0,level:4},delay:{on:true,time:.33,fb:.28,mix:.2},reverb:{on:true,decay:1.5,mix:.2}}},
+   {name:'발라드 솔로 (넥 픽업)',riff:'slBallad',set:{gtrTone:6.5,amp:{gain:7,bass:5,mid:7,treble:5.5,presence:5.5},delay:{on:true,time:.45,fb:.25,mix:.15},reverb:{on:true,decay:2.2,mix:.22}}}
+  ],scene:1}),
  mk({id:'clapton',name:'Eric Clapton',era:'1966–1968 우먼 톤',rig:'SG 험버커 톤 노브 최소 · 플렉시 마샬 풀볼륨',desc:'톤 노브를 끝까지 줄여 만든 둥글고 목소리 같은 리드.',pickup:'hum',gtrTone:2,tune:0,amp:{voice:'plexi',gain:8,bass:6,mid:6,treble:5,presence:5,tight:60},cab:'greenback',reverb:{on:true,decay:1.5,mix:.2},key:9,scale:PENT,riff:'clapton'}),
  mk({id:'may',name:'Brian May',era:'1970년대 아레나 록',rig:'싱글코일 홈메이드 기타 · 트레블 부스터 · AC30 · 긴 딜레이',desc:'트레블 부스터로 AC30을 밀어붙인 노래하는 듯한 톤.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'treble',drive:6,level:8},amp:{voice:'vox',gain:7,bass:5,mid:6,treble:6,presence:6,tight:80},cab:'blue',delay:{on:true,time:.45,fb:.45,mix:.3},reverb:{on:true,decay:2,mix:.25},key:9,scale:PENT,riff:'may'}),
- mk({id:'paradise',name:'Paradise City 톤',era:'건즈 앤 로지스 · 곡 구간별 톤',rig:'알니코 II 레스폴 · 개조 마샬 · MXR 코러스 · GE-7 · DD-3 · 반음 내림',desc:'클린 코러스 인트로, 크런치 리프, EQ로 미드를 민 솔로, 라이브식 옥타브 퍼즈 솔로. 아래 구간 버튼으로 바꿔 들어 보세요.',pickup:'alnico',gtrTone:10,tune:-1,amp:{voice:'superkill',gain:6,bass:6,mid:7,treble:6,presence:8,tight:90},cab:'v30',delay:{on:true,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.4,mix:.18},key:4,scale:PENT,riff:'pcRiff',
-  scenes:[
-   {name:'인트로 (클린 + 코러스)',riff:'pcIntro',set:{amp:{gain:1,bass:4,mid:6,treble:6,presence:6},mod:{on:true,type:'chorus',rate:.6,depth:.5,mix:.45},delay:{on:true,time:.32,fb:.2,mix:.15},reverb:{on:true,decay:1.8,mix:.25}}},
-   {name:'메인 리프 (크런치)',riff:'pcRiff',set:{}},
-   {name:'솔로 (GE-7 부스트 + DD-3)',riff:'pcSolo',set:{eq:{on:true,b100:-3,b200:0,b400:2,b800:6,b1600:4,b3200:0,level:4},delay:{on:true,time:.33,fb:.28,mix:.2},reverb:{on:true,decay:1.5,mix:.2}}},
-   {name:'솔로 (라이브 옥타브 퍼즈)',riff:'pcSolo',set:{oct:{on:true,fuzz:6,blend:.45,level:5},delay:{on:true,time:.33,fb:.28,mix:.2}}}
-  ],scene:1}),
 ];
 
 /* original practice phrases: [beats, ...'string.fret' + flags b=full bend h=half bend m=mute] */
@@ -248,6 +250,8 @@ const RIFFS={
  pcIntro:{bpm:100,seq:[[0.5, "0.3"], [0.5, "3.0"], [0.5, "4.0"], [0.5, "5.3"], [0.5, "4.0"], [0.5, "3.0"], [0.5, "4.0"], [0.5, "5.3"], [0.5, "2.0"], [0.5, "3.2"], [0.5, "4.3"], [0.5, "5.2"], [0.5, "4.3"], [0.5, "3.2"], [0.5, "4.3"], [0.5, "5.2"], [0.5, "0.0"], [0.5, "2.2"], [0.5, "3.0"], [0.5, "4.0"], [0.5, "3.0"], [0.5, "2.2"], [0.5, "3.0"], [0.5, "4.0"], [0.5, "1.3"], [0.5, "2.2"], [0.5, "3.0"], [0.5, "4.1"], [0.5, "3.0"], [0.5, "2.2"], [0.5, "3.0"], [2, "0.3", "1.2", "2.0", "3.0", "4.0", "5.3"]]},
  pcRiff:{bpm:104,seq:[[0.5, "0.3", "1.5", "2.5"], [0.25, "0.3m"], [0.25, "0.3m"], [0.5, "0.3", "1.5", "2.5"], [0.5, "1.3", "2.5", "3.5"], [0.25, "1.3m"], [0.25, "1.3m"], [0.5, "1.5", "2.7", "3.7"], [0.5, "1.3", "2.5", "3.5"], [0.5, "1.3m"], [0.5, "0.3", "1.5", "2.5"], [0.25, "0.3m"], [0.25, "0.3m"], [0.5, "0.3", "1.5", "2.5"], [0.5, "0.1", "1.3", "2.3"], [0.5, "0.1m"], [0.5, "1.3", "2.5", "3.5"], [1.5, "0.3", "1.5", "2.5"]]},
  pcSolo:{bpm:118,seq:[[0.25, "5.15"], [0.25, "5.12"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "5.12"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "2.14"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "2.14"], [0.25, "2.12"], [0.25, "3.12"], [0.25, "3.14"], [0.25, "4.12"], [0.25, "4.15"], [0.25, "5.12"], [0.25, "5.15"], [0.25, "4.15"], [0.25, "5.15"], [2, "4.15b"]]},
+ slJungle:{bpm:120,seq:[[1,'4.12'],[1,'4.15'],[1,'5.12'],[.5,'4.15'],[.5,'4.12'],[2,'3.14b'],[.5,'0.0m'],[.5,'0.0m'],[1,'0.0','1.2','2.2']]},
+ slBallad:{bpm:72,seq:[[1,'4.10'],[.5,'4.12'],[.5,'5.10'],[1.5,'5.12h'],[.5,'5.10'],[1,'4.12'],[1,'4.10'],[2.5,'3.12']]},
 };
 
 const STR=[40,45,50,55,59,64];
@@ -613,7 +617,7 @@ requestAnimationFrame(draw);
 
 /* start */
 window.claude?.hot?.snapshot?.(()=>({cur,S}));
-const start=(d)=>{ if(d&&d.cur&&d.S) load(d.cur,d.S); else load('page'); };
+const start=(d)=>{ if(d&&d.cur&&d.S&&PRESETS.some(p=>p.id===d.cur)) load(d.cur,d.S); else load('page'); };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
