@@ -135,7 +135,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
    <label class="sel">앰프 채널
     <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="modern">모던 하이게인</option></select></label>
    <label class="sel">캐비닛
-    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option></select></label>
+    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
    <div class="pwr"><span class="led" id="led"></span><span class="small" style="color:var(--pink)" id="pwrTxt">소리를 켜려면 아무 버튼이나 누르세요</span></div>
   </div>
  </div>
@@ -153,7 +153,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
    <button class="btn" id="vib" aria-pressed="false">비브라토</button>
    <button class="btn" id="bend">누르는 동안 벤딩</button>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">기타 픽업
-    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="single">싱글코일</option></select></label>
+    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="alnico">알니코 험버커 (따뜻함)</option><option value="single">싱글코일</option></select></label>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">튜닝
     <select id="tune" style="min-height:44px;border-radius:8px;font-size:16px"><option value="0">표준 E</option><option value="-1">반음 내림 E♭</option></select></label>
   </div>
@@ -204,10 +204,11 @@ const VOX={
  modern:{g1:70,g2:8,asym:.05,lp:8500,midF:850}
 };
 const CAB={
- greenback:{lp:4800,pk:1800,pkG:4,res:100,resG:3},
- v30:{lp:5600,pk:2800,pkG:4,res:110,resG:2},
- blue:{lp:6500,pk:2200,pkG:5,res:120,resG:1},
- fane:{lp:6000,pk:1500,pkG:2,res:90,resG:3}
+ greenback:{lp:4800,pk:1800,pkG:4,res:100,resG:3,nG:-2},
+ v30:{lp:5600,pk:2800,pkG:4,res:110,resG:2,nG:-3},
+ blue:{lp:6500,pk:2200,pkG:5,res:120,resG:1,nG:-2},
+ fane:{lp:6000,pk:1500,pkG:2,res:90,resG:3,nG:-2},
+ m1960:{lp:3900,pk:1100,pkG:4,res:105,resG:3,nG:0}
 };
 const PENT=[0,3,5,7,10];
 const mk=(o)=>Object.assign({master:5,vib:false,wah:{on:false,pos:5,auto:false},mod:{on:false,type:'chorus',rate:.8,depth:.4,mix:.35},delay:{on:false,time:.35,fb:.3,mix:.2},reverb:{on:true,decay:1.5,mix:.2},drive:{on:false,type:'od',drive:4,level:6}},o);
@@ -217,7 +218,7 @@ const PRESETS=[
  mk({id:'hendrix',name:'Jimi Hendrix',era:'1967–1970 사이키델릭',rig:'스트랫 싱글코일 · 퍼즈 · 유니바이브 · 플렉시 마샬',desc:'퍼즈가 찢어지는 질감에 출렁이는 유니바이브. 반음 내림 튜닝.',pickup:'single',gtrTone:8,tune:-1,drive:{on:true,type:'fuzz',drive:7,level:6},amp:{voice:'plexi',gain:6,bass:5,mid:6,treble:6,presence:6,tight:60},cab:'greenback',mod:{on:true,type:'univibe',rate:3,depth:.6,mix:.6},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'hendrix'}),
  mk({id:'gilmour',name:'David Gilmour',era:'1970년대 프로그레시브',rig:'스트랫 싱글코일 · 빅 퍼즈 계열 · 하이와트 클린 · 긴 딜레이',desc:'두껍게 노래하는 리드, 길게 남는 딜레이와 홀 리버브.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'muff',drive:6,level:6},amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:6,presence:5.5,tight:70},cab:'fane',delay:{on:true,time:.44,fb:.42,mix:.35},reverb:{on:true,decay:3,mix:.35},key:2,scale:PENT,riff:'gilmour'}),
  mk({id:'evh',name:'Eddie Van Halen',era:'1978–1984 브라운 사운드',rig:'험버커 프랑켄 스타일 · 핫로드 플렉시 · 페이저 · 플레이트 리버브',desc:'따뜻하게 포화된 브라운 톤에 느리게 도는 페이저. 반음 내림.',pickup:'hum',gtrTone:9,tune:-1,amp:{voice:'hot',gain:8,bass:5.5,mid:6.5,treble:7,presence:6,tight:90},cab:'greenback',mod:{on:true,type:'phaser',rate:.5,depth:.7,mix:.5},reverb:{on:true,decay:2.2,mix:.35},key:9,scale:PENT,riff:'evh'}),
- mk({id:'slash',name:'Slash',era:'1987– 하드 록',rig:'레스폴 험버커 · 핫로드 마샬 · 와우',desc:'미드가 꽉 찬 끈적한 리드 톤. 와우를 켜면 더 그럴듯합니다. 반음 내림.',pickup:'hum',gtrTone:8,tune:-1,amp:{voice:'hot',gain:7.5,bass:5.5,mid:7,treble:6,presence:5.5,tight:90},cab:'v30',delay:{on:true,time:.35,fb:.25,mix:.18},reverb:{on:true,decay:1.5,mix:.2},key:4,scale:PENT,riff:'slash'}),
+ mk({id:'slash',name:'Slash',era:'건즈 앤 로지스 시절 (1987–1991)',rig:'레스폴 레플리카 · 알니코 험버커 · 개조 마샬 헤드 · 크라이베이비 와우',desc:'미드가 두툼하고 고음이 둥근 크런치, 리드에서는 와우를 반쯤 열어 우는 듯한 톤. 반음 내림 튜닝.',pickup:'alnico',gtrTone:7.5,tune:-1,amp:{voice:'hot',gain:7,bass:5.5,mid:8,treble:5.5,presence:5,tight:90},cab:'m1960',wah:{on:false,pos:4.5,auto:false},delay:{on:true,time:.38,fb:.2,mix:.15},reverb:{on:true,decay:1.2,mix:.18},key:4,scale:PENT,riff:'slash'}),
  mk({id:'clapton',name:'Eric Clapton',era:'1966–1968 우먼 톤',rig:'SG 험버커 톤 노브 최소 · 플렉시 마샬 풀볼륨',desc:'톤 노브를 끝까지 줄여 만든 둥글고 목소리 같은 리드.',pickup:'hum',gtrTone:2,tune:0,amp:{voice:'plexi',gain:8,bass:6,mid:6,treble:5,presence:5,tight:60},cab:'greenback',reverb:{on:true,decay:1.5,mix:.2},key:9,scale:PENT,riff:'clapton'}),
  mk({id:'may',name:'Brian May',era:'1970년대 아레나 록',rig:'싱글코일 홈메이드 기타 · 트레블 부스터 · AC30 · 긴 딜레이',desc:'트레블 부스터로 AC30을 밀어붙인 노래하는 듯한 톤.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'treble',drive:6,level:8},amp:{voice:'vox',gain:7,bass:5,mid:6,treble:6,presence:6,tight:80},cab:'blue',delay:{on:true,time:.45,fb:.45,mix:.3},reverb:{on:true,decay:2,mix:.25},key:9,scale:PENT,riff:'may'})
 ];
@@ -229,7 +230,7 @@ const RIFFS={
  hendrix:{bpm:92,seq:[[.5,'0.0m'],[.5,'0.0m'],[1,'1.7','2.6','3.7','4.8'],[.5,'0.0m'],[1,'1.7','2.6','3.7','4.8'],[.5,'0.0m'],[.5,'4.12'],[.25,'4.15'],[.25,'5.12'],[.5,'3.14b'],[.5,'4.12'],[.5,'3.14'],[1.5,'3.12'],[1,'0.0','1.2','2.2']]},
  gilmour:{bpm:66,seq:[[1,'3.7'],[1.5,'4.8b'],[.5,'4.10'],[2,'5.10'],[1,'4.10'],[1,'4.8'],[.5,'3.7'],[.5,'3.5'],[3,'3.7h']]},
  evh:{bpm:126,seq:[...[12,5,8,12,5,8,12,4,8,12,4,8,12,5,9,12,5,9,12,5,10,12,5,10].map(f=>[1/3,'5.'+f]),[.5,'0.0m'],[.5,'0.0m'],[.5,'0.0m'],[1.5,'0.5','1.7','2.7']]},
- slash:{bpm:108,seq:[[.25,'0.0m'],[.25,'0.0m'],[.5,'0.3'],[.25,'0.0m'],[.25,'0.0m'],[.5,'0.5'],[.25,'5.12'],[.25,'5.15'],[.25,'4.12'],[.25,'4.15'],[.5,'3.14b'],[.25,'4.12'],[.25,'4.15'],[.25,'5.12'],[.25,'4.15'],[2,'4.12h']]},
+ slash:{bpm:116,wahAt:17,seq:[[.5,'0.0m'],[.5,'0.0','1.2','2.2'],[.5,'0.0m'],[.5,'1.0','2.2','3.2'],[.5,'0.0m'],[.25,'0.0m'],[.25,'0.3'],[.5,'1.5','2.7','3.7'],[.5,'1.0','2.2','3.2'],[.5,'0.0m'],[.5,'0.0','1.2','2.2'],[.5,'0.0m'],[.5,'0.3','1.5'],[.5,'0.5','1.7'],[.5,'0.0m'],[.5,'0.0m'],[1,'0.0','1.2','2.2'],[.25,'3.12'],[.25,'4.12'],[.25,'5.12'],[.25,'5.15'],[.5,'4.15b'],[.25,'4.12'],[.25,'5.12'],[.5,'4.15'],[.25,'4.12'],[.25,'3.14'],[.5,'3.12'],[.5,'2.14'],[2.5,'3.14b']]},
  clapton:{bpm:70,seq:[[.5,'4.8'],[.5,'4.5'],[.5,'3.7h'],[.5,'3.5'],[1,'2.7'],[.5,'3.5'],[.5,'2.7'],[1,'3.7b'],[.5,'4.5'],[.5,'3.7'],[2,'2.7']]},
  may:{bpm:100,seq:[[.5,'5.12'],[.5,'5.10'],[.5,'4.12'],[.5,'4.10'],[1,'5.8'],[1,'5.10b'],[.5,'5.12'],[.5,'5.10'],[.5,'4.13'],[.5,'4.12'],[2,'5.12']]}
 };
@@ -361,9 +362,9 @@ function build(){
  N.bass=bq('lowshelf',120,null,0); N.mid=bq('peaking',650,.8,0); N.treb=bq('highshelf',2800,null,0); N.pres=bq('highshelf',5000,null,0);
  N.pOut.connect(N.tight).connect(N.a1).connect(N.inter).connect(N.interLp).connect(N.a2).connect(N.bass).connect(N.mid).connect(N.treb).connect(N.pres);
  // cab
- N.cHp=bq('highpass',85,.8); N.cRes=bq('peaking',110,1.2,3); N.cNotch=bq('peaking',400,1,-3); N.cPk=bq('peaking',2500,1.2,3); N.cLp1=bq('lowpass',5000,.9); N.cLp2=bq('lowpass',7500,.6);
- N.pres.connect(N.cHp).connect(N.cRes).connect(N.cNotch).connect(N.cPk).connect(N.cLp1).connect(N.cLp2);
- const cab=N.cLp2;
+ N.cHp=bq('highpass',85,.8); N.cRes=bq('peaking',110,1.2,3); N.cNotch=bq('peaking',400,1,-3); N.cPk=bq('peaking',2500,1.2,3); N.cLp1=bq('lowpass',5000,.9); N.cLp2=bq('lowpass',7500,.6); N.cLp3=bq('lowpass',6000,.7);
+ N.pres.connect(N.cHp).connect(N.cRes).connect(N.cNotch).connect(N.cPk).connect(N.cLp1).connect(N.cLp2).connect(N.cLp3);
+ const cab=N.cLp3;
  // modulation
  N.mDry=g(); N.mOut=g(); cab.connect(N.mDry).connect(N.mOut); N.mods={};
  { const d=ac.createDelay(.05); d.delayTime.value=.012; const l=lfo(.8),lg=g(0),w=g(0); l.connect(lg).connect(d.delayTime); cab.connect(d).connect(w).connect(N.mOut);
@@ -406,7 +407,7 @@ function boot(){ if(!ac){build(); apply(true); $('pwrTxt').textContent='기타 �
 function apply(full){
  if(!ac)return;
  const t=ac.currentTime, set=(p,v)=>p.setTargetAtTime(v,t,.02);
- const pk=S.pickup==='hum'?{f:3000,q:1.8,g:1.15}:{f:5200,q:2.4,g:.85};
+ const pk={hum:{f:3000,q:1.8,g:1.15},alnico:{f:2500,q:1.3,g:1.05},single:{f:5200,q:2.4,g:.85}}[S.pickup];
  set(N.pick.frequency,pk.f); set(N.pick.Q,pk.q); set(N.in.gain,pk.g);
  set(N.gtone.frequency,600*Math.pow(16,S.gtrTone/10));
  const w=S.wah; set(N.wahDry.gain,w.on?.12:1); set(N.wahWet.gain,w.on?1.8:0);
@@ -419,7 +420,7 @@ function apply(full){
  N.a1.curve=curve(1+ag*ag*V.g1,V.asym,'tube'); N.a2.curve=curve(1+ag*V.g2,V.asym*.5,'tube');
  set(N.tight.frequency,a.tight); set(N.interLp.frequency,V.lp);
  set(N.bass.gain,(a.bass-5)*2.4); set(N.mid.frequency,V.midF); set(N.mid.gain,(a.mid-5)*2.2); set(N.treb.gain,(a.treble-5)*2.2); set(N.pres.gain,(a.presence-5)*1.8);
- const c=CAB[S.cab]; set(N.cLp1.frequency,c.lp); set(N.cPk.frequency,c.pk); set(N.cPk.gain,c.pkG); set(N.cRes.frequency,c.res); set(N.cRes.gain,c.resG);
+ const c=CAB[S.cab]; set(N.cLp1.frequency,c.lp); set(N.cPk.frequency,c.pk); set(N.cPk.gain,c.pkG); set(N.cRes.frequency,c.res); set(N.cRes.gain,c.resG); set(N.cNotch.gain,c.nG); set(N.cLp3.frequency,c.lp*1.3);
  const m=S.mod;
  for(const [k,o] of Object.entries(N.mods)){ set(o.w.gain,m.on&&k===m.type?m.mix:0); set(o.l.frequency,m.rate); o.dep(m.depth,set); }
  set(N.mDry.gain,m.on?1-m.mix*.4:1);
@@ -456,14 +457,25 @@ function chordAt(s,f,at){
  const up=(x)=>x===3?3:2;
  pluck(s+1,f+2,at); if(s+2<=5) pluck(s+2,f+up(s+1)-(s+1===4?0:0),at);
 }
-function stopAll(){ if(!ac)return; const t=ac.currentTime; live.forEach(x=>{try{x.stop(t+.03)}catch(_){}}); voices.fill(null); }
+function stopAll(){ if(!ac)return; const t=ac.currentTime;
+ [N.wah.frequency,N.wahWet.gain,N.wahDry.gain].forEach(p=>p.cancelScheduledValues(t)); apply(); live.forEach(x=>{try{x.stop(t+.03)}catch(_){}}); voices.fill(null); }
 async function playRiff(){
  await boot(); stopAll();
- const R=RIFFS[PRESETS.find(p=>p.id===cur).riff], beat=60/R.bpm; let t=ac.currentTime+.1;
+ const R=RIFFS[PRESETS.find(p=>p.id===cur).riff], beat=60/R.bpm; let t=ac.currentTime+.1, idx=0, tw=null;
  for(const [b,...notes] of R.seq){
+  if(R.wahAt===idx) tw=t;
   for(const n of notes){const [s,rest]=n.split('.'); const f=parseInt(rest,10);
    pluck(+s,f,t,{mute:rest.includes('m'),bend:rest.includes('b')?200:rest.includes('h')?100:0,vel:rest.includes('m')?.75:.9});}
+  idx++;
   t+=b*beat;
+ }
+ if(tw!=null){
+  const fw=N.wah.frequency,now=ac.currentTime,end=t+.4;
+  fw.cancelScheduledValues(now); fw.setValueAtTime(fw.value,now); fw.setValueAtTime(500,tw);
+  N.wahWet.gain.setValueAtTime(1.8,tw); N.wahDry.gain.setValueAtTime(.12,tw);
+  for(let x=tw,i=1;x<end;x+=beat/2,i++) fw.linearRampToValueAtTime(i%2?1700:480,x+beat/2);
+  N.wahWet.gain.setValueAtTime(S.wah.on?1.8:0,end); N.wahDry.gain.setValueAtTime(S.wah.on?.12:1,end);
+  fw.setValueAtTime(400*Math.pow(5.5,S.wah.pos/10),end);
  }
 }
 
