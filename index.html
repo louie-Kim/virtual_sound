@@ -134,9 +134,9 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   <div class="face">
    <div class="knobs" id="ampKnobs"></div>
    <label class="sel">앰프 채널
-    <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="superkill">개조 1959 슈퍼리드 (Superkill)</option><option value="modern">모던 하이게인</option></select></label>
+    <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="ecstasyCl">보그너 엑스터시 계열 클린</option><option value="ecstasy">보그너 엑스터시 계열 드라이브</option><option value="superkill">개조 1959 슈퍼리드 (Superkill)</option><option value="modern">모던 하이게인</option></select></label>
    <label class="sel">캐비닛
-    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30 (마샬 1960)</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="v30sm57">1960 4x12 V30 + SM57 (Slash 녹음 기준)</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
+    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30 (마샬 1960)</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="v30sm57">마샬 4x12 V30 + SM57</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
    <div class="pwr"><span class="led" id="led"></span><span class="small" style="color:var(--pink)" id="pwrTxt">소리를 켜려면 아무 버튼이나 누르세요</span></div>
   </div>
  </div>
@@ -154,7 +154,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
    <button class="btn" id="vib" aria-pressed="false">비브라토</button>
    <button class="btn" id="bend">누르는 동안 벤딩</button>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">기타 픽업
-    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="alnico">알니코 II 험버커 (따뜻함)</option><option value="single">싱글코일</option></select></label>
+    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="alnico">알니코 II 험버커 (따뜻함)</option><option value="single">싱글코일</option><option value="evoB">JEM 1번: 브리지 험버커 (Evolution)</option><option value="jem4">JEM 4번: 넥 스플릿 + 미들</option><option value="evoN">JEM 5번: 넥 험버커 (Evolution)</option></select></label>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">튜닝
     <select id="tune" style="min-height:44px;border-radius:8px;font-size:16px"><option value="0">표준 E</option><option value="-1">반음 내림 E♭</option></select></label>
   </div>
@@ -187,7 +187,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   </div>
  </div>
 </section>
-<footer><p style="margin:0 0 6px">Slash 프리셋은 공개 자료와 사용자가 준 장비 조사 문서(1985–1993)를 참고했습니다: <a href="https://guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction" style="color:inherit">Guitar World의 Welcome to the Jungle 톤 분석</a>(앰프·노브 값), <a href="https://www.guitarworld.com/features/slashs-guitar-gear-everything-you-need-to-nail-the-guns-n-roses-legends-sound" style="color:inherit">Guitar World의 Slash 장비 정리</a>(코러스, 옥타브 퍼즈), <a href="https://musicstrive.com/slash-guitar-tone" style="color:inherit">Musicstrive</a>(Paradise City 노브 값), <a href="https://slashparadise.com/equipment/effects-slash.php" style="color:inherit">Slash Paradise</a>(GE-7, DD-3). 자료마다 값이 조금씩 다르고 녹음실 마이크와 믹싱의 영향도 있어 근사치입니다.</p>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
+<footer><p style="margin:0 0 6px">Steve Vai 프리셋은 사용자가 준 Tender Surrender(1995) 장비 조사 문서의 재현용 시작값을 썼습니다. 1995년 녹음의 실제 노브 값은 공개된 적이 없어, 장비는 당시 시대에 맞춘 추정입니다.</p><p style="margin:0 0 6px">Slash 프리셋은 공개 자료와 사용자가 준 장비 조사 문서(1985–1993)를 참고했습니다: <a href="https://guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction" style="color:inherit">Guitar World의 Welcome to the Jungle 톤 분석</a>(앰프·노브 값), <a href="https://www.guitarworld.com/features/slashs-guitar-gear-everything-you-need-to-nail-the-guns-n-roses-legends-sound" style="color:inherit">Guitar World의 Slash 장비 정리</a>(코러스, 옥타브 퍼즈), <a href="https://musicstrive.com/slash-guitar-tone" style="color:inherit">Musicstrive</a>(Paradise City 노브 값), <a href="https://slashparadise.com/equipment/effects-slash.php" style="color:inherit">Slash Paradise</a>(GE-7, DD-3). 자료마다 값이 조금씩 다르고 녹음실 마이크와 믹싱의 영향도 있어 근사치입니다.</p>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
 
 <script>
 {
@@ -196,6 +196,7 @@ const PED={
  od:{hp:250,preF:720,preG:8,midF:800,midG:0,lp:5000,k0:2,k:25,asym:.05,kind:'tube',in:1,lvl:1.2},
  treble:{hp:500,preF:2500,preG:5,midF:800,midG:0,lp:9000,k0:1.5,k:8,asym:.2,kind:'tube',in:1.5,lvl:1.4},
  fuzz:{hp:40,preF:800,preG:0,midF:800,midG:0,lp:4500,k0:3,k:35,asym:.15,kind:'fuzz',in:1.2,lvl:1},
+ ds1:{hp:120,preF:900,preG:3,midF:500,midG:-3,lp:5200,k0:3,k:30,asym:0,kind:'hard',in:1.3,lvl:1},
  muff:{hp:80,preF:800,preG:0,midF:900,midG:-8,lp:3800,k0:8,k:70,asym:0,kind:'tube',in:1.5,lvl:1.1}
 };
 const VOX={
@@ -204,6 +205,8 @@ const VOX={
  plexi:{g1:14,g2:3,asym:.15,lp:7000,midF:700},
  hot:{g1:35,g2:5,asym:.1,lp:7500,midF:750},
  modern:{g1:70,g2:8,asym:.05,lp:8500,midF:850},
+ ecstasyCl:{g1:4,g2:1,asym:.03,lp:8500,midF:700,scoop:1},
+ ecstasy:{g1:24,g2:8,asym:.08,lp:6800,midF:800,scoop:3,trOff:-1},
  superkill:{g1:27,g2:5,asym:.12,lp:6000,midF:650,scoop:-5,trOff:-2.5,prOff:-3.5}
 };
 const CAB={
@@ -217,10 +220,18 @@ const CAB={
 const PENT=[0,3,5,7,10];
 const dm=(a,b)=>{for(const k in b){ if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object') dm(a[k],b[k]); else a[k]=b[k]; } return a;};
 const mk=(o)=>dm({comp:{on:false,sustain:5,level:5},oct:{on:false,fuzz:6,blend:.6,level:5},boost:{on:false,gain:5,treble:5},
- eq:{on:false,b100:0,b200:0,b400:0,b800:0,b1600:0,b3200:0,level:0},trem:{on:false,rate:4,depth:.5},master:5,vib:false,wah:{on:false,pos:5,auto:false},mod:{on:false,type:'chorus',rate:.8,depth:.4,mix:.35},delay:{on:false,time:.35,fb:.3,mix:.2},reverb:{on:true,decay:1.5,mix:.2},drive:{on:false,type:'od',drive:4,level:6}},o);
+ gtrVol:10,eq:{on:false,b100:0,b200:0,b400:0,b800:0,b1600:0,b3200:0,level:0},trem:{on:false,rate:4,depth:.5},master:5,vib:false,wah:{on:false,pos:5,auto:false},mod:{on:false,type:'chorus',rate:.8,depth:.4,mix:.35},delay:{on:false,time:.35,fb:.3,mix:.2},reverb:{on:true,decay:1.5,mix:.2},drive:{on:false,type:'od',drive:4,level:6}},o);
 const PRESETS=[
  mk({id:'page',name:'Jimmy Page',era:'1969–1975 하드 블루스 록',rig:'레스폴 험버커 · 플렉시 마샬 100W · 테이프 에코',desc:'미드가 굵게 밀리는 크런치, 방 울림이 섞인 거친 질감.',pickup:'hum',gtrTone:8,tune:0,amp:{voice:'plexi',gain:7,bass:5,mid:7,treble:6.5,presence:5,tight:70},cab:'greenback',delay:{on:true,time:.28,fb:.3,mix:.18},reverb:{on:true,decay:1.6,mix:.25},key:9,scale:PENT,riff:'page'}),
- mk({id:'vai',name:'Steve Vai',era:'1990년대 테크니컬 리드',rig:'아이바네즈 험버커 · 모던 하이게인 · 스테레오 코러스와 딜레이',desc:'끝없이 이어지는 서스테인, 매끈한 레가토, 넓게 퍼지는 공간감.',pickup:'hum',gtrTone:9,tune:0,vib:true,drive:{on:true,type:'od',drive:2,level:7},amp:{voice:'modern',gain:8,bass:5.5,mid:6,treble:6.5,presence:6.5,tight:140},cab:'v30',mod:{on:true,type:'chorus',rate:.6,depth:.4,mix:.35},delay:{on:true,time:.38,fb:.35,mix:.25},reverb:{on:true,decay:2.8,mix:.3},key:4,scale:[0,2,4,6,7,9,11],riff:'vai',comp:{on:true,sustain:3,level:5}}),
+ mk({id:'vai',name:'Steve Vai',era:'Tender Surrender (1995) · 톤 5가지',rig:'Ibanez JEM7VWH / EVO · DiMarzio Evolution · 보그너 엑스터시 계열 · 마샬 4x12 · SM57',desc:'클린에서 노래하는 리드까지 커지는 흐름. 고게인보다 미드, 비브라토, 기타 볼륨이 핵심. 표준 튜닝.',pickup:'evoB',gtrTone:9,gtrVol:10,tune:0,vib:true,amp:{voice:'ecstasy',gain:6,bass:4.5,mid:7,treble:6,presence:4,tight:110},cab:'v30sm57',
+  comp:{on:false,sustain:2,level:5},mod:{on:true,type:'chorus',rate:.6,depth:.19,mix:.07},delay:{on:true,time:.39,fb:.2,mix:.15},reverb:{on:true,decay:1.8,mix:.1},key:4,scale:[0,2,4,6,7,9,11],riff:'vai',
+  scenes:[
+   {name:'① 조용한 도입 (클린)',riff:'vaiIntro',set:{pickup:'jem4',gtrVol:7,vib:false,amp:{voice:'ecstasyCl',gain:2,bass:5,mid:6,treble:6,presence:5},comp:{on:true,sustain:2,level:5},mod:{mix:.1},delay:{time:.36,fb:.16,mix:.1},reverb:{decay:2,mix:.15}}},
+   {name:'② 멜로디 확장 (엣지)',riff:'vaiMelody',set:{pickup:'evoN',gtrVol:8,amp:{voice:'ecstasy',gain:4,bass:5,mid:6.5,treble:5.5,presence:4.5},delay:{time:.36,fb:.16,mix:.1},reverb:{decay:2,mix:.15}}},
+   {name:'③ 강도 상승 (드라이브)',riff:'vaiRise',set:{pickup:'evoN',gtrVol:9,mod:{on:false},delay:{mix:.1}}},
+   {name:'④ 솔로 클라이맥스 (리드)',riff:'vai',set:{}},
+   {name:'⑤ 마무리 (볼륨 줄임 + 잔향)',riff:'vaiOutro',set:{pickup:'evoN',gtrVol:6,reverb:{decay:2.3,mix:.18},delay:{mix:.1}}}
+  ],scene:3}),
  mk({id:'hendrix',name:'Jimi Hendrix',era:'1967–1970 사이키델릭',rig:'스트랫 싱글코일 · 퍼즈 · 유니바이브 · 플렉시 마샬',desc:'퍼즈가 찢어지는 질감에 출렁이는 유니바이브. 반음 내림 튜닝.',pickup:'single',gtrTone:8,tune:-1,drive:{on:true,type:'fuzz',drive:7,level:6},amp:{voice:'plexi',gain:6,bass:5,mid:6,treble:6,presence:6,tight:60},cab:'greenback',mod:{on:true,type:'univibe',rate:3,depth:.6,mix:.6},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'hendrix'}),
  mk({id:'gilmour',name:'David Gilmour',era:'1970년대 프로그레시브',rig:'스트랫 싱글코일 · 빅 퍼즈 계열 · 하이와트 클린 · 긴 딜레이',desc:'두껍게 노래하는 리드, 길게 남는 딜레이와 홀 리버브.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'muff',drive:6,level:6},amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:6,presence:5.5,tight:70},cab:'fane',delay:{on:true,time:.44,fb:.42,mix:.35},reverb:{on:true,decay:3,mix:.35},key:2,scale:PENT,riff:'gilmour',comp:{on:true,sustain:5,level:5}}),
  mk({id:'evh',name:'Eddie Van Halen',era:'1978–1984 브라운 사운드',rig:'험버커 프랑켄 스타일 · 핫로드 플렉시 · 페이저 · 플레이트 리버브',desc:'따뜻하게 포화된 브라운 톤에 느리게 도는 페이저. 반음 내림.',pickup:'hum',gtrTone:9,tune:-1,amp:{voice:'hot',gain:8,bass:5.5,mid:6.5,treble:7,presence:6,tight:90},cab:'greenback',mod:{on:true,type:'phaser',rate:.5,depth:.7,mix:.5},reverb:{on:true,decay:2.2,mix:.35},key:9,scale:PENT,riff:'evh',eq:{on:true,b400:2,b800:4,b1600:2,level:4}}),
@@ -252,6 +263,10 @@ const RIFFS={
  pcSolo:{bpm:118,seq:[[0.25, "5.15"], [0.25, "5.12"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "5.12"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "4.15"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "4.12"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "2.14"], [0.25, "3.14"], [0.25, "3.12"], [0.25, "2.14"], [0.25, "2.12"], [0.25, "3.12"], [0.25, "3.14"], [0.25, "4.12"], [0.25, "4.15"], [0.25, "5.12"], [0.25, "5.15"], [0.25, "4.15"], [0.25, "5.15"], [2, "4.15b"]]},
  slJungle:{bpm:120,seq:[[1,'4.12'],[1,'4.15'],[1,'5.12'],[.5,'4.15'],[.5,'4.12'],[2,'3.14b'],[.5,'0.0m'],[.5,'0.0m'],[1,'0.0','1.2','2.2']]},
  slBallad:{bpm:72,seq:[[1,'4.10'],[.5,'4.12'],[.5,'5.10'],[1.5,'5.12h'],[.5,'5.10'],[1,'4.12'],[1,'4.10'],[2.5,'3.12']]},
+ vaiIntro:{bpm:70,seq:[[.5,'1.7'],[.5,'2.6'],[.5,'3.8'],[.5,'4.7'],[1,'5.7'],[1,'5.9'],[.5,'4.9'],[.5,'4.7'],[2,'3.8'],[2,'1.7','2.6','3.8','4.7']]},
+ vaiMelody:{bpm:72,seq:[[1,'4.9'],[.5,'4.11'],[.5,'5.9'],[1.5,'5.11h'],[.5,'5.9'],[1,'4.11'],[1,'4.9'],[2.5,'3.9']]},
+ vaiRise:{bpm:84,seq:[[.5,'0.0m'],[.5,'0.0m'],[1,'0.0','1.2','2.2'],[.5,'0.0m'],[.5,'0.0m'],[1,'1.2','2.4','3.4'],[.5,'4.12'],[.5,'4.14'],[.5,'5.12'],[.5,'5.14'],[2.5,'5.16h']]},
+ vaiOutro:{bpm:64,seq:[[1,'5.12'],[1,'5.11'],[1,'4.12'],[2,'3.11'],[3,'1.7','2.6','3.8','4.7']]},
 };
 
 const STR=[40,45,50,55,59,64];
@@ -269,7 +284,7 @@ const live=new Set(),voices=new Array(6).fill(null);
 /* ---------- UI build ---------- */
 const knob=(p,l,min,max,step)=>`<label class="kn"><span class="dial"></span><input type="range" id="k-${p.replace('.','-')}" data-p="${p}" min="${min}" max="${max}" step="${step}" aria-label="${l}"><span>${l}</span><output></output></label>`;
 $('ampKnobs').innerHTML=[['amp.gain','게인'],['amp.bass','베이스'],['amp.mid','미들'],['amp.treble','트레블'],['amp.presence','프레즌스'],['master','마스터']].map(([p,l])=>knob(p,l,0,10,.1)).join('');
-$('gtrKnobs').innerHTML=knob('gtrTone','기타 톤 노브',0,10,.1)+knob('amp.tight','저음 타이트',40,200,1);
+$('gtrKnobs').innerHTML=knob('gtrVol','기타 볼륨',0,10,.1)+knob('gtrTone','기타 톤 노브',0,10,.1)+knob('amp.tight','저음 타이트',40,200,1);
 
 const EQB=[['b100','100'],['b200','200'],['b400','400'],['b800','800'],['b1600','1.6k'],['b3200','3.2k']];
 const PEDALS=[
@@ -277,7 +292,7 @@ const PEDALS=[
  {k:'wah',t:'와우',bg:'#34343a',kn:[['pos','페달 위치',0,10,.1]],chk:['auto','자동 와우']},
  {k:'oct',t:'옥타브 퍼즈',bg:'#7a5a1e',kn:[['fuzz','퍼즈',0,10,.1],['blend','옥타브 양',0,1,.01],['level','레벨',0,10,.1]]},
  {k:'boost',t:'클린 부스터',bg:'#a32d43',kn:[['gain','부스트',0,10,.1],['treble','고음',0,10,.1]]},
- {k:'drive',t:'드라이브',bg:'#2f7d4a',sel:[['od','오버드라이브'],['treble','트레블 부스터'],['fuzz','퍼즈'],['muff','빅 퍼즈 디스토션']],kn:[['drive','드라이브',0,10,.1],['level','레벨',0,10,.1]]},
+ {k:'drive',t:'드라이브',bg:'#2f7d4a',sel:[['od','오버드라이브'],['treble','트레블 부스터'],['fuzz','퍼즈'],['muff','빅 퍼즈 디스토션'],['ds1','DS-1 계열 디스토션']],kn:[['drive','드라이브',0,10,.1],['level','레벨',0,10,.1]]},
  {k:'eq',t:'그래픽 EQ',bg:'#3f4652',kn:[...EQB.map(([p,l])=>[p,l,-12,12,.5]),['level','레벨',-12,12,.5]]},
  {k:'mod',t:'모듈레이션',bg:'#2b63a6',sel:[['chorus','코러스'],['phaser','페이저'],['univibe','유니바이브'],['flanger','플랜저']],kn:[['rate','속도',.1,6,.05],['depth','깊이',0,1,.01],['mix','믹스',0,1,.01]]},
  {k:'trem',t:'트레몰로',bg:'#1f6f6b',kn:[['rate','속도',.5,10,.1],['depth','깊이',0,1,.01]]},
@@ -344,6 +359,7 @@ function curve(k,asym,kind){
  const n=2048,c=new Float32Array(n); let m=0;
  for(let i=0;i<n;i++){const x=i/(n-1)*2-1; let y;
   if(kind==='fuzz'){const z=x+asym; y=z>0?1-Math.exp(-k*z):-(1-Math.exp(k*z*.8))*.9;}
+  else if(kind==='hard'){const z=k*x; y=z/Math.pow(1+Math.pow(Math.abs(z),4),.25);}
   else y=Math.tanh(k*(x+asym))-Math.tanh(k*asym);
   c[i]=y; m=Math.max(m,Math.abs(y));}
  for(let i=0;i<n;i++)c[i]/=m||1;
@@ -458,9 +474,9 @@ function boot(){ if(!ac){build(); apply(true); $('pwrTxt').textContent='기타 �
 function apply(full){
  if(!ac)return;
  const t=ac.currentTime, set=(p,v)=>p.setTargetAtTime(v,t,.02);
- const pk={hum:{f:3000,q:1.8,g:1.15},alnico:{f:2500,q:1.3,g:1.05},single:{f:5200,q:2.4,g:.85}}[S.pickup];
- set(N.pick.frequency,pk.f); set(N.pick.Q,pk.q); set(N.in.gain,pk.g);
- set(N.gtone.frequency,600*Math.pow(16,S.gtrTone/10));
+ const pk={hum:{f:3000,q:1.8,g:1.15},alnico:{f:2500,q:1.3,g:1.05},single:{f:5200,q:2.4,g:.85},evoB:{f:3600,q:2,g:1.3},jem4:{f:3800,q:1.5,g:.85},evoN:{f:2300,q:1.4,g:1.15}}[S.pickup];
+ set(N.pick.frequency,pk.f); set(N.pick.Q,pk.q); set(N.in.gain,pk.g*Math.pow((S.gtrVol??10)/10,1.6));
+ set(N.gtone.frequency,600*Math.pow(16,S.gtrTone/10)*(.6+.4*(S.gtrVol??10)/10));
  const cp=S.comp; set(N.cDry.gain,cp.on?0:1); set(N.cWet.gain,cp.on?1:0);
  set(N.cmp.threshold,cp.on?-12-cp.sustain*3.8:0); set(N.cmp.ratio,cp.on?3+cp.sustain*1.2:1); set(N.cMk.gain,Math.pow(10,(cp.level-5)/10));
  const oc=S.oct; set(N.oDry.gain,oc.on?0:1); set(N.oWet.gain,oc.on?1:0); set(N.oOctG.gain,oc.blend*1.6); set(N.oStrG.gain,1-oc.blend);
@@ -486,7 +502,7 @@ function apply(full){
  const r=S.reverb; if(full&&r.decay!==lastDecay){N.conv.buffer=ir(r.decay);lastDecay=r.decay;}
  set(N.rWet.gain,r.on?r.mix*1.4:0);
  set(N.master.gain,.04*S.master);
- set(N.vibG.gain,S.vib?(cur==='vai'?40:25):0);
+ set(N.vibG.gain,S.vib?(cur==='vai'?30:25):0);
 }
 
 /* ---------- playing ---------- */
