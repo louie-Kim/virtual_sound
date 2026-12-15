@@ -133,9 +133,9 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   <div class="face">
    <div class="knobs" id="ampKnobs"></div>
    <label class="sel">앰프 채널
-    <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="modern">모던 하이게인</option></select></label>
+    <select id="voice"><option value="clean">클린 (하이와트 류)</option><option value="vox">AC30 류</option><option value="plexi">플렉시 마샬 류</option><option value="hot">핫로드 마샬 류</option><option value="superkill">개조 1959 슈퍼리드 (Superkill)</option><option value="modern">모던 하이게인</option></select></label>
    <label class="sel">캐비닛
-    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
+    <select id="cab"><option value="greenback">4x12 그린백</option><option value="v30">4x12 V30 (마샬 1960)</option><option value="blue">2x12 알니코 블루</option><option value="fane">4x12 페인</option><option value="m1960">4x12 마샬 클래식 (미드 강조)</option></select></label>
    <div class="pwr"><span class="led" id="led"></span><span class="small" style="color:var(--pink)" id="pwrTxt">소리를 켜려면 아무 버튼이나 누르세요</span></div>
   </div>
  </div>
@@ -154,7 +154,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
    <button class="btn" id="vib" aria-pressed="false">비브라토</button>
    <button class="btn" id="bend">누르는 동안 벤딩</button>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">기타 픽업
-    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="alnico">알니코 험버커 (따뜻함)</option><option value="single">싱글코일</option></select></label>
+    <select id="pickup" style="min-height:44px;border-radius:8px;font-size:16px"><option value="hum">험버커</option><option value="alnico">알니코 II 험버커 (따뜻함)</option><option value="single">싱글코일</option></select></label>
    <label class="sel small" style="display:flex;gap:6px;align-items:center">튜닝
     <select id="tune" style="min-height:44px;border-radius:8px;font-size:16px"><option value="0">표준 E</option><option value="-1">반음 내림 E♭</option></select></label>
   </div>
@@ -187,7 +187,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   </div>
  </div>
 </section>
-<footer>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
+<footer><p style="margin:0 0 6px">Slash와 Paradise City 프리셋은 공개 자료를 참고했습니다: <a href="https://guitarworld.com/artists/tone-secrets-behind-welcome-jungle-guns-roses-slash-gnr-appetite-destruction" style="color:inherit">Guitar World의 Welcome to the Jungle 톤 분석</a>(앰프·노브 값), <a href="https://www.guitarworld.com/features/slashs-guitar-gear-everything-you-need-to-nail-the-guns-n-roses-legends-sound" style="color:inherit">Guitar World의 Slash 장비 정리</a>(코러스, 옥타브 퍼즈), <a href="https://musicstrive.com/slash-guitar-tone" style="color:inherit">Musicstrive</a>(Paradise City 노브 값), <a href="https://slashparadise.com/equipment/effects-slash.php" style="color:inherit">Slash Paradise</a>(GE-7, DD-3). 자료마다 값이 조금씩 다르고 녹음실 마이크와 믹싱의 영향도 있어 근사치입니다.</p>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
 
 <script>
 {
@@ -203,11 +203,12 @@ const VOX={
  vox:{g1:10,g2:3,asym:.2,lp:9500,midF:1000},
  plexi:{g1:14,g2:3,asym:.15,lp:7000,midF:700},
  hot:{g1:35,g2:5,asym:.1,lp:7500,midF:750},
- modern:{g1:70,g2:8,asym:.05,lp:8500,midF:850}
+ modern:{g1:70,g2:8,asym:.05,lp:8500,midF:850},
+ superkill:{g1:27,g2:5,asym:.12,lp:6000,midF:650,scoop:-5,trOff:-2.5,prOff:-3.5}
 };
 const CAB={
  greenback:{lp:4800,pk:1800,pkG:4,res:100,resG:3,nG:-2},
- v30:{lp:5600,pk:2800,pkG:4,res:110,resG:2,nG:-3},
+ v30:{lp:4900,pk:2800,pkG:4,res:110,resG:2,nG:-3},
  blue:{lp:6500,pk:2200,pkG:5,res:120,resG:1,nG:-2},
  fane:{lp:6000,pk:1500,pkG:2,res:90,resG:3,nG:-2},
  m1960:{lp:3900,pk:1100,pkG:4,res:105,resG:3,nG:0}
@@ -222,14 +223,15 @@ const PRESETS=[
  mk({id:'hendrix',name:'Jimi Hendrix',era:'1967–1970 사이키델릭',rig:'스트랫 싱글코일 · 퍼즈 · 유니바이브 · 플렉시 마샬',desc:'퍼즈가 찢어지는 질감에 출렁이는 유니바이브. 반음 내림 튜닝.',pickup:'single',gtrTone:8,tune:-1,drive:{on:true,type:'fuzz',drive:7,level:6},amp:{voice:'plexi',gain:6,bass:5,mid:6,treble:6,presence:6,tight:60},cab:'greenback',mod:{on:true,type:'univibe',rate:3,depth:.6,mix:.6},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'hendrix'}),
  mk({id:'gilmour',name:'David Gilmour',era:'1970년대 프로그레시브',rig:'스트랫 싱글코일 · 빅 퍼즈 계열 · 하이와트 클린 · 긴 딜레이',desc:'두껍게 노래하는 리드, 길게 남는 딜레이와 홀 리버브.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'muff',drive:6,level:6},amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:6,presence:5.5,tight:70},cab:'fane',delay:{on:true,time:.44,fb:.42,mix:.35},reverb:{on:true,decay:3,mix:.35},key:2,scale:PENT,riff:'gilmour',comp:{on:true,sustain:5,level:5}}),
  mk({id:'evh',name:'Eddie Van Halen',era:'1978–1984 브라운 사운드',rig:'험버커 프랑켄 스타일 · 핫로드 플렉시 · 페이저 · 플레이트 리버브',desc:'따뜻하게 포화된 브라운 톤에 느리게 도는 페이저. 반음 내림.',pickup:'hum',gtrTone:9,tune:-1,amp:{voice:'hot',gain:8,bass:5.5,mid:6.5,treble:7,presence:6,tight:90},cab:'greenback',mod:{on:true,type:'phaser',rate:.5,depth:.7,mix:.5},reverb:{on:true,decay:2.2,mix:.35},key:9,scale:PENT,riff:'evh',eq:{on:true,b400:2,b800:4,b1600:2,level:4}}),
- mk({id:'slash',name:'Slash',era:'건즈 앤 로지스 시절 (1987–1991)',rig:'레스폴 레플리카 · 알니코 험버커 · 개조 마샬 헤드 · 크라이베이비 와우',desc:'미드가 두툼하고 고음이 둥근 크런치, 리드에서는 와우를 반쯤 열어 우는 듯한 톤. 반음 내림 튜닝.',pickup:'alnico',gtrTone:7.5,tune:-1,amp:{voice:'hot',gain:7,bass:5.5,mid:8,treble:5.5,presence:5,tight:90},cab:'m1960',wah:{on:false,pos:4.5,auto:false},delay:{on:true,time:.38,fb:.2,mix:.15},reverb:{on:true,decay:1.2,mix:.18},key:4,scale:PENT,riff:'slash'}),
+ mk({id:'slash',name:'Slash',era:'건즈 앤 로지스 · Appetite 녹음 세팅',rig:'데릭 \'59 레스폴 레플리카 · 알니코 II 프로 · 개조 1959 슈퍼리드 · 1960 4x12 V30 · 크라이베이비',desc:'공개된 녹음 세팅을 그대로: 볼륨 10, 프레즌스 8, 베이스 5, 미들 8.5, 트레블 7. 반음 내림 튜닝.',pickup:'alnico',gtrTone:10,tune:-1,amp:{voice:'superkill',gain:10,bass:5,mid:8.5,treble:7,presence:8,tight:90},cab:'v30',wah:{on:false,pos:4.5,auto:false},delay:{on:true,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.3,mix:.16},key:4,scale:PENT,riff:'slash'}),
  mk({id:'clapton',name:'Eric Clapton',era:'1966–1968 우먼 톤',rig:'SG 험버커 톤 노브 최소 · 플렉시 마샬 풀볼륨',desc:'톤 노브를 끝까지 줄여 만든 둥글고 목소리 같은 리드.',pickup:'hum',gtrTone:2,tune:0,amp:{voice:'plexi',gain:8,bass:6,mid:6,treble:5,presence:5,tight:60},cab:'greenback',reverb:{on:true,decay:1.5,mix:.2},key:9,scale:PENT,riff:'clapton'}),
  mk({id:'may',name:'Brian May',era:'1970년대 아레나 록',rig:'싱글코일 홈메이드 기타 · 트레블 부스터 · AC30 · 긴 딜레이',desc:'트레블 부스터로 AC30을 밀어붙인 노래하는 듯한 톤.',pickup:'single',gtrTone:8,tune:0,drive:{on:true,type:'treble',drive:6,level:8},amp:{voice:'vox',gain:7,bass:5,mid:6,treble:6,presence:6,tight:80},cab:'blue',delay:{on:true,time:.45,fb:.45,mix:.3},reverb:{on:true,decay:2,mix:.25},key:9,scale:PENT,riff:'may'}),
- mk({id:'paradise',name:'Paradise City 톤',era:'건즈 앤 로지스 · 곡 구간별 톤',rig:'알니코 험버커 · 개조 마샬 · 반음 내림 · 구간마다 톤이 바뀜',desc:'클린 인트로, 크런치 메인 리프, 부스트한 빠른 솔로. 아래 구간 버튼으로 바꿔 들어 보세요.',pickup:'alnico',gtrTone:7.5,tune:-1,amp:{voice:'hot',gain:6.5,bass:5.5,mid:7.5,treble:5.8,presence:5.2,tight:90},cab:'m1960',delay:{on:true,time:.36,fb:.2,mix:.14},reverb:{on:true,decay:1.4,mix:.2},key:4,scale:PENT,riff:'pcRiff',
+ mk({id:'paradise',name:'Paradise City 톤',era:'건즈 앤 로지스 · 곡 구간별 톤',rig:'알니코 II 레스폴 · 개조 마샬 · MXR 코러스 · GE-7 · DD-3 · 반음 내림',desc:'클린 코러스 인트로, 크런치 리프, EQ로 미드를 민 솔로, 라이브식 옥타브 퍼즈 솔로. 아래 구간 버튼으로 바꿔 들어 보세요.',pickup:'alnico',gtrTone:10,tune:-1,amp:{voice:'superkill',gain:6,bass:6,mid:7,treble:6,presence:8,tight:90},cab:'v30',delay:{on:true,time:.36,fb:.2,mix:.12},reverb:{on:true,decay:1.4,mix:.18},key:4,scale:PENT,riff:'pcRiff',
   scenes:[
-   {name:'인트로 (클린)',riff:'pcIntro',set:{gtrTone:9,pickup:'hum',cab:'greenback',amp:{voice:'clean',gain:3,bass:5,mid:5.5,treble:7.5,presence:7},mod:{on:true,type:'chorus',rate:.7,depth:.35,mix:.3},delay:{on:true,time:.32,fb:.2,mix:.15},reverb:{on:true,decay:1.8,mix:.25}}},
+   {name:'인트로 (클린 + 코러스)',riff:'pcIntro',set:{amp:{gain:1,bass:4,mid:6,treble:6,presence:6},mod:{on:true,type:'chorus',rate:.6,depth:.5,mix:.45},delay:{on:true,time:.32,fb:.2,mix:.15},reverb:{on:true,decay:1.8,mix:.25}}},
    {name:'메인 리프 (크런치)',riff:'pcRiff',set:{}},
-   {name:'솔로 (부스트)',riff:'pcSolo',set:{gtrTone:8,drive:{on:true,type:'od',drive:2,level:7},amp:{gain:8,mid:8,treble:6,presence:5.5},delay:{on:true,time:.33,fb:.3,mix:.22},reverb:{on:true,decay:1.5,mix:.22}}}
+   {name:'솔로 (GE-7 부스트 + DD-3)',riff:'pcSolo',set:{eq:{on:true,b100:-3,b200:0,b400:2,b800:6,b1600:4,b3200:0,level:4},delay:{on:true,time:.33,fb:.28,mix:.2},reverb:{on:true,decay:1.5,mix:.2}}},
+   {name:'솔로 (라이브 옥타브 퍼즈)',riff:'pcSolo',set:{oct:{on:true,fuzz:6,blend:.45,level:5},delay:{on:true,time:.33,fb:.28,mix:.2}}}
   ],scene:1}),
 ];
 
@@ -402,7 +404,8 @@ function build(){
  // graphic EQ (6 bands + level)
  N.eq=[100,200,400,800,1600,3200].map(f=>bq('peaking',f,1.4,0)); N.eqL=g();
  N.eq.reduce((a,b)=>a.connect(b),N.pOut).connect(N.eqL);
- N.eqL.connect(N.tight).connect(N.a1).connect(N.inter).connect(N.interLp).connect(N.a2).connect(N.bass).connect(N.mid).connect(N.treb).connect(N.pres);
+ N.scoop=bq('peaking',600,.8,0);
+ N.eqL.connect(N.tight).connect(N.a1).connect(N.inter).connect(N.interLp).connect(N.a2).connect(N.scoop).connect(N.bass).connect(N.mid).connect(N.treb).connect(N.pres);
  // cab
  N.cHp=bq('highpass',85,.8); N.cRes=bq('peaking',110,1.2,3); N.cNotch=bq('peaking',400,1,-3); N.cPk=bq('peaking',2500,1.2,3); N.cLp1=bq('lowpass',5000,.9); N.cLp2=bq('lowpass',7500,.6); N.cLp3=bq('lowpass',6000,.7);
  N.pres.connect(N.cHp).connect(N.cRes).connect(N.cNotch).connect(N.cPk).connect(N.cLp1).connect(N.cLp2).connect(N.cLp3);
@@ -470,7 +473,7 @@ function apply(full){
  const a=S.amp,V=VOX[a.voice],ag=a.gain/10;
  N.a1.curve=curve(1+ag*ag*V.g1,V.asym,'tube'); N.a2.curve=curve(1+ag*V.g2,V.asym*.5,'tube');
  set(N.tight.frequency,a.tight); set(N.interLp.frequency,V.lp);
- set(N.bass.gain,(a.bass-5)*2.4); set(N.mid.frequency,V.midF); set(N.mid.gain,(a.mid-5)*2.2); set(N.treb.gain,(a.treble-5)*2.2); set(N.pres.gain,(a.presence-5)*1.8);
+ set(N.scoop.gain,V.scoop||0); set(N.bass.gain,(a.bass-5)*2.4); set(N.mid.frequency,V.midF); set(N.mid.gain,(a.mid-5)*2.2); set(N.treb.gain,(a.treble-5+(V.trOff||0))*2.2); set(N.pres.gain,(a.presence-5+(V.prOff||0))*1.8);
  const c=CAB[S.cab]; set(N.cLp1.frequency,c.lp); set(N.cPk.frequency,c.pk); set(N.cPk.gain,c.pkG); set(N.cRes.frequency,c.res); set(N.cRes.gain,c.resG); set(N.cNotch.gain,c.nG); set(N.cLp3.frequency,c.lp*1.3);
  const m=S.mod;
  for(const [k,o] of Object.entries(N.mods)){ set(o.w.gain,m.on&&k===m.type?m.mix:0); set(o.l.frequency,m.rate); o.dep(m.depth,set); }
