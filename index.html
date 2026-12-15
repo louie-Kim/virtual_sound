@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기타 톤 머신</title>
-<meta name="claude:search" content="웹 오디오로 만든 기타 앰프 시뮬레이터. 지미 페이지, 스티브 바이, 지미 헨드릭스 등 유명 기타리스트 스타일 프리셋을 고르면 앰프, 페달, 캐비닛 설정이 바뀌고, 화면 지판이나 키보드로 직접 연주하거나 데모 프레이즈를 들을 수 있다. 버건디 톨렉스 앰프 헤드와 컬러 페달보드 모양의 화면이다. 톤 프리셋, 앰프 모델러, 멀티 이펙터와 비슷하다.">
+<meta name="claude:search" content="웹 오디오로 만든 기타 앰프 시뮬레이터. 지미 페이지, 스티브 바이, 지미 헨드릭스 등 유명 기타리스트 스타일 프리셋을 고르면 녹음된 클린 기타 음이 거치는 앰프, 페달, 캐비닛 설정이 바뀌고, 화면 지판이나 키보드로 직접 연주하거나 데모 프레이즈를 들을 수 있다. 버건디 톨렉스 앰프 헤드와 컬러 페달보드 모양의 화면이다. 톤 프리셋, 앰프 모델러, 멀티 이펙터와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -147,6 +147,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   <div class="bar">
    <button class="btn main" id="riff">데모 프레이즈 재생</button>
    <button class="btn" id="stop">정지</button>
+   <button class="btn" id="live" aria-pressed="false" hidden>내 기타 직접 연결</button>
    <button class="btn" id="mute" aria-pressed="false">팜 뮤트</button>
    <button class="btn" id="pchord" aria-pressed="false">파워코드</button>
    <button class="btn" id="vib" aria-pressed="false">비브라토</button>
@@ -184,7 +185,7 @@ footer{padding:20px max(4vw,16px);font-size:13px;color:var(--mut);background:var
   </div>
  </div>
 </section>
-<footer>소리는 브라우저 안에서 합성됩니다(카플러스-스트롱 현 합성 + 앰프·캐비닛 모델링). 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
+<footer>기타 소리는 실제로 녹음된 클린 일렉트릭 기타 음(FluidR3_GM 사운드폰트, Frank Wen 제작, CC BY 3.0, gleitz/midi-js-soundfonts 변환본)을 앰프·페달·캐비닛 모델링에 통과시켜 만듭니다. 이어폰이나 스피커 볼륨을 낮춘 상태에서 시작하세요.</footer>
 
 <script>
 {
@@ -340,7 +341,7 @@ function ksBuf(freq,m){
 }
 
 function build(){
- ac=new (window.AudioContext||window.webkitAudioContext)();
+ ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
  const g=(v=1)=>{const x=ac.createGain();x.gain.value=v;return x};
  const bq=(t,f,q,gn)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;if(q!=null)b.Q.value=q;if(gn!=null)b.gain.value=gn;return b};
  const sh=()=>{const w=ac.createWaveShaper();w.oversample='4x';return w};
@@ -390,7 +391,17 @@ function build(){
  N.vib=lfo(5.6); N.vibG=g(0); N.vib.connect(N.vibG);
  $('led').classList.add('on'); $('pwrTxt').textContent='전원 켜짐';
 }
-function boot(){ if(!ac){build(); apply(true);} if(ac.state==='suspended') ac.resume(); }
+/* recorded clean electric guitar notes (FluidR3_GM, CC BY 3.0), MIDI 38-86 */
+const SMP={}, SIDS=Array.from({length:49},(_,i)=>38+i);
+const raw=Promise.all(SIDS.map(m=>fetch('samples/'+m+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)));
+let ready=null;
+function decodeSamples(){
+ return raw.then(list=>Promise.all(list.map((ab,i)=>!ab?null:new Promise(res=>ac.decodeAudioData(ab,b=>{
+  const d=b.getChannelData(0); let pk=0; for(let j=0;j<d.length;j+=2)pk=Math.max(pk,Math.abs(d[j]));
+  SMP[SIDS[i]]={buf:b,norm:.7/(pk||1)}; res();},()=>res()))))).then(()=>{
+  $('pwrTxt').textContent=Object.keys(SMP).length?'전원 켜짐 · 실제 녹음 기타 샘플':'전원 켜짐 · 합성 기타 (샘플을 불러오지 못함)';});
+}
+function boot(){ if(!ac){build(); apply(true); $('pwrTxt').textContent='기타 샘플 불러오는 중…'; ready=decodeSamples();} if(ac.state==='suspended') ac.resume(); return ready; }
 
 function apply(full){
  if(!ac)return;
@@ -427,9 +438,13 @@ function flash(s,f,at){
 function pluck(s,f,at,o={}){
  boot();
  const t=Math.max(ac.currentTime+.005,at||0);
- const src=ac.createBufferSource(); src.buffer=ksBuf(440*2**((STR[s]+f+S.tune-69)/12),o.mute??mute);
- const gn=ac.createGain(); gn.gain.value=o.vel??.9;
- src.connect(gn).connect(N.in); N.bend.connect(src.detune); N.vibG.connect(src.detune);
+ const midi=STR[s]+f+S.tune, smp=SMP[midi], pm=o.mute??mute, v=o.vel??.9;
+ const src=ac.createBufferSource(), gn=ac.createGain();
+ if(smp){src.buffer=smp.buf; gn.gain.value=v*smp.norm;} else {src.buffer=ksBuf(440*2**((midi-69)/12),pm); gn.gain.value=v;}
+ if(pm){ if(smp){gn.gain.setValueAtTime(v*smp.norm,t+.06); gn.gain.setTargetAtTime(0,t+.06,.06);}
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1500; src.connect(lp).connect(gn); }
+ else src.connect(gn);
+ gn.connect(N.in); N.bend.connect(src.detune); N.vibG.connect(src.detune);
  if(o.bend){src.detune.setValueAtTime(0,t+.12); src.detune.linearRampToValueAtTime(o.bend,t+.32);}
  const old=voices[s]; if(old){old.g.gain.setTargetAtTime(0,t,.008); try{old.src.stop(t+.08)}catch(_){}}
  voices[s]={src,g:gn}; live.add(src); src.onended=()=>live.delete(src);
@@ -442,8 +457,8 @@ function chordAt(s,f,at){
  pluck(s+1,f+2,at); if(s+2<=5) pluck(s+2,f+up(s+1)-(s+1===4?0:0),at);
 }
 function stopAll(){ if(!ac)return; const t=ac.currentTime; live.forEach(x=>{try{x.stop(t+.03)}catch(_){}}); voices.fill(null); }
-function playRiff(){
- boot(); stopAll();
+async function playRiff(){
+ await boot(); stopAll();
  const R=RIFFS[PRESETS.find(p=>p.id===cur).riff], beat=60/R.bpm; let t=ac.currentTime+.1;
  for(const [b,...notes] of R.seq){
   for(const n of notes){const [s,rest]=n.split('.'); const f=parseInt(rest,10);
@@ -488,6 +503,16 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{ if(e.code==='Space')bendOff(); });
 
+/* live input: works when the page is opened on its own (e.g. GitHub Pages), not inside the artifact frame */
+let liveSrc=null,liveStream=null;
+if(window.self===window.top&&navigator.mediaDevices?.getUserMedia) $('live').hidden=false;
+$('live').onclick=async()=>{
+ boot();
+ if(liveSrc){liveSrc.disconnect(); liveStream.getTracks().forEach(t=>t.stop()); liveSrc=liveStream=null; $('live').setAttribute('aria-pressed',false); return;}
+ try{ liveStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  liveSrc=ac.createMediaStreamSource(liveStream); liveSrc.connect(N.gtone); $('live').setAttribute('aria-pressed',true);
+ }catch(_){ $('pwrTxt').textContent='입력 장치를 열 수 없습니다. 브라우저의 마이크 권한을 확인하세요.'; }
+};
 /* file */
 let fbuf=null,fsrc=null;
 async function loadFile(f){
